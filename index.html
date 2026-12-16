@@ -84,8 +84,8 @@ h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-0.035em;line
 .cover{background:var(--cover);color:#fff;padding:0;min-height:min(82vh,780px);display:flex;flex-direction:column}
 .cover .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:56px;width:100%}
 .cover .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.62)}
-.cover h1{font-size:clamp(64px,11vw,168px);font-weight:900;letter-spacing:-0.05em;line-height:1;margin-top:18px}
-.cover .what{font-size:clamp(28px,4.4vw,62px);font-weight:800;letter-spacing:-0.04em;color:#1FD6C8;margin-top:14px;line-height:1.15}
+.cover h1{font-size:clamp(52px,7.4vw,108px);font-weight:900;letter-spacing:-0.05em;line-height:1;margin-top:18px}
+.cover .what{font-size:clamp(24px,3.4vw,46px);font-weight:800;letter-spacing:-0.04em;color:#1FD6C8;margin-top:14px;line-height:1.15}
 .cover .tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:clamp(15px,1.5vw,19px);font-weight:600;color:rgba(255,255,255,.78)}
 .cover .who{margin-top:16px;font-size:17px;font-weight:600;color:rgba(255,255,255,.82)}
 .cover .apps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:auto;padding-top:56px}
@@ -251,6 +251,13 @@ h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-0.035em;line
 .pss h4 i{font-style:normal;color:rgba(255,255,255,.55);margin-right:6px}
 .pss .res h4{background:var(--brand-ink)}
 .pss p{flex:1;font-size:16px;line-height:1.78;color:var(--ink-2);background:var(--paper);border-radius:4px;padding:16px}
+.pss ul{flex:1;list-style:none;display:flex;flex-direction:column;gap:9px;background:var(--paper);border-radius:4px;padding:16px 18px}
+.pss li{position:relative;padding-left:14px;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.pss li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+.pss li strong{font-weight:700;color:var(--ink)}
+.pss .res ul{background:var(--brand-soft)}
+.pss .res li{color:var(--ink)}
+.pss .res li::before{background:var(--brand-ink)}
 .pss .res p{background:var(--brand-soft);color:var(--ink)}
 .pss p strong{font-weight:700;color:var(--ink)}
 .asis{display:grid;grid-template-columns:1fr minmax(0,340px);gap:12px;margin-top:12px;align-items:stretch}
@@ -359,6 +366,7 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
   .car-cap{display:none}
   .proj,.car,.pss,.ai-box,.str,.tl li,.jmap,.nums,.asis{break-inside:avoid}
   .pss p{font-size:15px;line-height:1.72}
+  .pss li{font-size:14.5px;line-height:1.6}
   .meta dd{font-size:14.5px}
   .roles p{font-size:14px}
   .tags{margin-top:14px}
@@ -549,9 +557,9 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>AI 도입으로 화면 설계 속도는 빨라졌지만, 기획자마다 프롬프트와 문서 작성 방식이 달라 산출물의 형식과 품질이 고르지 않았습니다. 화면을 식별하는 기준도 통일되어 있지 않아, 정책이 바뀌었을 때 연관 문서 일부가 수정되지 않고 남을 위험이 있었습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>화면 설계에 필요한 공통 규약을 <strong>스킬 5개와 에이전트 4개</strong>로 나눠 Claude Code 플러그인으로 구현했습니다. 화면 ID를 기준으로 정책 문서, HTML 와이어프레임, 흐름도, 폴더 구조가 서로 연결되도록 설계했고, 변경사항 반영과 규약 검증은 전용 에이전트가 맡도록 분리했습니다. 팀 도입을 위해 <strong>20페이지 분량의 설치 가이드</strong>를 만들고 실습 교육을 진행했습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p>기획 작업 시간을 기존보다 <strong>25% 이상</strong> 줄였습니다. 시나리오 7개를 26회 실행한 비교 평가에서, 스킬을 적용하자 화면 문서 규약 준수율은 <strong>55%에서 100%</strong>로, 흐름도 규약 준수율은 <strong>40%에서 100%</strong>로 올라갔습니다. 배포 후 기획팀 전원이 실무에 활용하고 있으며, 챙겨요도 v1.3 배포 이후의 업데이트 기획부터 이 프로세스로 전환했습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>AI로 화면 설계 속도는 빨라졌으나, 기획자마다 프롬프트·문서 형식이 달라 산출물 품질 편차 발생</li><li>화면 식별 기준이 없어 정책 변경 시 연관 문서 수정 누락 위험</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>화면 설계 공통 규약을 <strong>스킬 5개·에이전트 4개</strong>로 나눠 Claude Code 플러그인으로 구현</li><li>화면 ID 기준으로 정책 문서·HTML 와이어프레임·흐름도·폴더 구조 연결</li><li>변경사항 반영과 규약 검증은 전용 에이전트로 분리</li><li><strong>20페이지</strong> 설치 가이드 제작, 실습 교육 진행</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기획 작업 시간 <strong>25% 이상</strong> 단축</li><li>화면 문서 규약 준수율 <strong class="nw">55% → 100%</strong>, 흐름도 <strong class="nw">40% → 100%</strong> (시나리오 7개·26회 비교)</li><li>기획팀 전원 실무 활용, 챙겨요 v1.3 이후 업데이트 기획부터 적용</li></ul></div>
         </div>
         <div class="tags"><span class="tag">화면 문서 규약 준수율<b>55% → 100%</b></span><span class="tag">스킬<b>5개</b></span><span class="tag">에이전트<b>4개</b></span><span class="tag">설치 가이드<b>20페이지</b></span></div>
       </div>
@@ -584,16 +592,16 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>기존 정품 인증은 웹으로 운영되어, 사용자는 인증할 때마다 로그인과 정보 입력을 반복해야 했습니다. 블로그 후기 324건을 분석한 결과 <strong>포인트를 교환했다는 후기는 한 건도 없었습니다.</strong> 적립은 <strong>월 최대 60P</strong>인데 교환은 <strong>100P부터</strong> 가능해, 리워드를 한 번 사용하려면 최소 두 달을 모아야 하는 구조였습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>서비스 인지부터 리워드 교환까지 사용자 여정을 5단계로 나눠 <strong>페인포인트 21건</strong>을 도출하고, 그중 앱에서 해결할 수 있는 <strong>13건</strong>을 화면과 서비스 정책에 반영했습니다. 여러 제품을 이어서 인증하는 기능, 병원 QR 입력, 인증 실패 원인별 안내를 설계했습니다. 리워드 정책은 적립 한도를 <strong>월 100P·연 400P</strong>로 조정하고, 최소 교환 단위를 <strong>30P</strong>로 낮춰 첫 교환까지의 기간을 줄였습니다. 어드민에는 개인정보 기본 마스킹과 열람 사유 기록 정책을 적용했습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p>프로젝트 착수 <strong>5개월 만인 2026년 12월 7일</strong> 앱과 어드민을 출시했습니다. 출시 후 8일간(<span class="nw">12월 7일~14일</span>) 신규 가입 <strong>약&nbsp;5,700명</strong>, 정품 인증 <strong>약&nbsp;3만&nbsp;4천&nbsp;건</strong>, 일 평균 활성 사용자(DAU) <strong>1,500명&nbsp;이상</strong>을 기록했고, 신규 가입자의 <strong>90%&nbsp;이상</strong>이 첫 정품 인증까지 완료했습니다. <strong>앱 108개, 웹 14개 화면</strong>을 기획했고 <strong>4개 언어</strong>를 지원합니다. 앱 26페이지, 어드민 43페이지 분량의 운영 매뉴얼을 제작해 고객사 운영팀에 전달했습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>웹 정품 인증으로 인증할 때마다 로그인·정보 입력 반복</li><li>블로그 후기 <strong>324건</strong> 분석 결과, 포인트를 교환했다는 후기 <strong>0건</strong></li><li>월 최대 <strong>60P</strong> 적립에 <strong>100P</strong>부터 교환 가능해, 첫 교환까지 최소 두 달 소요</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>사용자 여정 5단계에서 <strong>페인포인트 21건</strong> 도출, 앱에서 해결 가능한 <strong>13건</strong> 반영</li><li>여러 제품 연속 인증, 병원 QR 입력, 인증 실패 원인별 안내 설계</li><li>리워드 적립 한도 <strong class="nw">월 100P·연 400P</strong>, 최소 교환 단위 <strong>30P</strong>로 개편</li><li>어드민 개인정보 기본 마스킹, 열람 사유 기록 정책 적용</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>착수 <strong>5개월</strong> 만에 앱·어드민 출시 (2026.12.07)</li><li>출시 후 8일간 신규 가입 <strong>약&nbsp;5,700명</strong>, 정품 인증 <strong>약&nbsp;3만&nbsp;4천&nbsp;건</strong>, DAU <strong>1,500명&nbsp;이상</strong></li><li>신규 가입자 <strong>90%&nbsp;이상</strong> 첫 정품 인증 완료</li><li>앱 108개·웹 14개 화면 기획, 4개 언어 지원</li><li>운영 매뉴얼 제작 (앱 26페이지, 어드민 43페이지)</li></ul></div>
         </div>
         <div class="asis">
           <div class="rows">
             <div class="r as"><b>AS-IS</b><span>태그 → 웹 이동 → 로그인 → 지역·병원·시술일 입력 → 적립</span></div>
             <div class="r to"><b>TO-BE</b><span>앱 로그인 유지 → NFC 태그 → 정품 인증, 시술 이력·리워드 즉시 반영</span></div>
           </div>
-          <div class="callout"><small>앱 전환 목적</small><p>일회성 웹 정품 인증을 앱으로 전환해 반복되는 인증 절차를 줄이고, 시술 이력과 리워드를 지속적으로 관리하는 멤버십 서비스로 확장하고자 했습니다.</p></div>
+          <div class="callout"><small>앱 전환 목적</small><p>일회성 웹 정품 인증을 앱으로 옮겨 반복 절차를 줄이고, 시술 이력·리워드를 관리하는 멤버십 서비스로 확장</p></div>
         </div>
         <div class="tags"><span class="tag">출시 초기 DAU<b>1,500명 이상</b></span><span class="tag">화면<b>122개</b></span><span class="tag">요구사항<b>62건</b></span><span class="tag">테스트 케이스<b>783건</b></span><span class="tag">페인포인트<b>21건</b></span><span class="tag">지원 언어<b>4개</b></span></div>
       </div>
@@ -624,9 +632,9 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>5개 기관이 함께 사용하는 앱이라, 기관마다 다른 연구 대상, 설문 구성, 메인 화면 요구사항을 하나의 앱에 담아야 했습니다. 주 사용자가 고령층인 만큼 로그인과 이용 절차는 최대한 단순해야 했습니다. 또한 기관·상태별 화면까지 <strong>100개가 넘는 규모</strong>를 AI로 설계하다 보니, 화면이 20개를 넘어가면 앞서 정한 설계 내용이 반영되지 않는 문제가 반복되었습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>기관별 메뉴와 설문은 설정값으로 구분하고, 로그인은 <strong>연구번호와 생년월일만 입력</strong>하면 되도록 설계했습니다. QoR-15K, EQ-5D, WHODAS 2.0 등 임상 평가도구의 응답 화면을 기획했습니다. AI가 설계 맥락을 놓치지 않도록 <strong>공통 정보와 메뉴 구조를 별도 문서로 분리</strong>하고, 화면 단위로 정책 문서와 HTML 와이어프레임을 작성하는 프로세스를 구축했습니다. 산출물은 Git 브랜치와 PR로 관리해 정책 변경 이력과 검토 과정을 남겼습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p><strong>화면 37개</strong>(화면 ID 기준)를 설계하고, 정책 문서 29건, <strong>HTML 와이어프레임 139개</strong>(기관·상태별 화면 110개 포함), <strong>앱 테스트 케이스 197건</strong>을 작성했습니다. 참여 초기인 6월 8일에는 로그인·설문·돌봄 핵심 기능이 동작하는 프로토타입을 <strong>하루 만에 구현</strong>했으며, 앱은 2026년 9월 출시되었습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>5개 기관이 함께 쓰는 앱으로, 기관마다 연구 대상·설문·메인 화면 요구사항이 다름</li><li>주 사용자가 고령층이라 로그인과 이용 절차 최소화 필요</li><li>기관·상태별 화면 <strong>100개 이상</strong>을 AI로 설계할 때, 20개를 넘으면 앞서 정한 설계 내용 누락</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>기관별 메뉴·설문을 설정값으로 구분</li><li><strong>연구번호·생년월일</strong>만으로 로그인하도록 설계</li><li>QoR-15K, EQ-5D, WHODAS 2.0 등 임상 평가도구 응답 화면 기획</li><li>공통 정보·메뉴 구조 문서를 분리하고, 화면 단위로 정책 문서·HTML 와이어프레임 작성</li><li>Git 브랜치·PR로 정책 변경 이력과 검토 과정 관리</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>화면 <strong>37개</strong>(화면 ID 기준) 설계</li><li>정책 문서 <strong>29건</strong>, HTML 와이어프레임 <strong>139개</strong>(기관·상태별 화면 110개 포함), 앱 테스트 케이스 <strong>197건</strong></li><li>참여 초기(6월 8일) 로그인·설문·돌봄 핵심 기능 프로토타입 <strong>하루 만에</strong> 구현</li><li>2026년 9월 앱 출시</li></ul></div>
         </div>
         <div class="tags"><span class="tag">메뉴<b>7개</b></span><span class="tag">화면(화면 ID 기준)<b>37개</b></span><span class="tag">정책 문서<b>29건</b></span><span class="tag">HTML 와이어프레임<b>139개</b></span><span class="tag">앱 테스트 케이스<b>197건</b></span></div>
       </div>
@@ -658,9 +666,9 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>부모는 자녀에게 부담을 주지 않으면서도 관심받기를 원했고, 자녀는 매일 연락하지 않아도 부모의 건강 상태를 알고 싶어 했습니다. 다만 건강정보를 한쪽에서만 공유하거나 수치 위주로 전달하면, 건강관리가 감시나 간섭으로 받아들여질 수 있었습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>건강정보를 <strong>어디까지 공유하고 어떤 말투로 전할지</strong>를 기획의 핵심 기준으로 정하고, 이 기준을 카드 노출 정책과 메시지 설계 전반에 적용했습니다. 걸음, 혈압, 혈당, 수면, 식사 데이터는 발생 유형, 공유 여부, 건강지표별 수치 구간에 따라 나눠 어떤 카드를 누구에게 보여 줄지 정했습니다. 가족에게 부담 없이 안부를 건넬 수 있도록 <strong>넛지 메시지 59종</strong>을 기획하고 푸시 알림과 연결했습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p>기획 리드로서 PRD 작성부터 QA, 스토어 심사, 출시까지 맡았습니다. 2026년 2월 PRD v0.7을 작성하고 <strong>약 4개월 만인 6월 10일</strong> 앱을 출시했으며, 7월 20일 v1.3을 배포했습니다. QA 과정에서 <strong>이슈 140건 이상</strong>을 찾아 Jira로 관리했습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>부모: 자녀에게 부담 주지 않으면서 관심받기를 원함</li><li>자녀: 매일 연락하지 않아도 부모의 건강 상태를 알고 싶어 함</li><li>수치 위주·한쪽 공유는 감시나 간섭으로 느껴질 수 있음</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>건강정보 <strong>공유 범위와 메시지 말투</strong>를 기획의 핵심 기준으로 설정</li><li>걸음·혈압·혈당·수면·식사 데이터를 발생 유형, 공유 여부, 수치 구간별로 나눠 카드 노출 정책 설계</li><li>넛지 메시지 <strong>59종</strong> 기획, 푸시 알림과 연결</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기획 리드로 PRD부터 QA, 스토어 심사, 출시까지 담당</li><li>PRD v0.7(2월) 이후 <strong>약 4개월</strong> 만에 출시 (6월 10일), 7월 20일 v1.3 배포</li><li>QA 이슈 <strong>140건 이상</strong> 식별, Jira로 관리</li></ul></div>
         </div>
         <div class="tags"><span class="tag">MVP 화면<b>36개</b></span><span class="tag">넛지 메시지<b>59종</b></span><span class="tag">테스트 케이스<b>174건</b></span><span class="tag">QA 이슈<b>140건 이상</b></span></div>
       </div>
@@ -716,9 +724,9 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>건강 데이터를 기록하고 조회하는 것만으로는, 사용자가 자신의 상태에 맞는 관리 방법을 판단하기 어려웠습니다. 쌓인 데이터를 바탕으로 개인별 관리 목표와 실천 과제를 제시하는 서비스 정책이 필요했습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>고혈압, 혈당, 수면 건강, 이상지질혈증 관리 프로토콜을 설계했습니다. 고혈압은 기초 설문 점수로 <strong>위험군을 나누고 관리 테마를 추천하는 로직</strong>을, 혈당은 식사와 식후 혈당 기록으로 식습관을 개선하는 <strong>28일 프로그램</strong>을 기획했습니다. 건강 데이터를 해석해 맞춤 메시지를 생성하는 AI 프롬프트와, 생활습관에 따라 콘텐츠를 자동으로 노출하는 정책도 함께 설계했습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p>2024년 4월 앱을 출시했고, 같은 해 11월 <strong>혈당 관리 프로그램(v1.3.0)</strong>, 12월 <strong>혈압 관리 프로그램(v1.4.0)</strong>을 추가했습니다. 삼성서울병원 PGHD 수면 PoC와 삼성전자 임직원 One Health의 4주 생활습관 관리 프로토콜(영양·활동·정서·수면) 기획에도 참여했습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>건강 데이터 기록·조회만으로는 자신의 상태에 맞는 관리 방법을 판단하기 어려움</li><li>쌓인 데이터를 바탕으로 개인별 목표와 실천 과제를 제시하는 서비스 정책 필요</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·혈당·수면 건강·이상지질혈증 관리 프로토콜 <strong>4종</strong> 설계</li><li>고혈압: 기초 설문 점수로 <strong>위험군 3단계</strong> 분류, 관리 테마 추천</li><li>혈당: 식사·식후 혈당 기록으로 식습관을 개선하는 <strong>28일</strong> 프로그램</li><li>AI 맞춤 메시지 프롬프트, 생활습관별 콘텐츠 자동 노출 정책 설계</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>2024년 4월 앱 출시</li><li><strong>혈당 관리 프로그램</strong>(v1.3.0, 2024.11), <strong>혈압 관리 프로그램</strong>(v1.4.0, 2024.12) 추가</li><li>삼성서울병원 PGHD 수면 PoC, 삼성전자 임직원 One Health 4주 생활습관 프로토콜 기획 참여</li></ul></div>
         </div>
         <div class="tags"><span class="tag">관리 프로토콜<b>4종</b>설계</span><span class="tag"><b>AI</b>맞춤 메시지 프롬프트 설계</span><span class="tag"><b>28일</b>혈당 관리 과정</span><span class="tag">고혈압 위험군<b>3단계</b></span><span class="tag">B2B 프로젝트<b>2건</b></span></div>
       </div>
@@ -765,9 +773,9 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>프로그램 운영 중 혈압계·체중계 연동을 어려워하는 임직원은 참여가 저조했습니다. 이용 과정의 불편을 줄이는 동시에, 근무 환경과 건강 상태를 고려한 개별 코칭이 필요했습니다.</p></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>고혈압·당뇨·이상지질혈증별 <strong>12주 집중관리 프로토콜</strong>을 설계하고, 주차별 챌린지와 동기부여 메시지를 제작했습니다. 1:1 건강 코칭을 직접 수행하며 메디코치의 교육과 업무 관리도 담당했습니다. 참여가 저조한 임직원은 직접 인터뷰해 원인을 파악하고, 개별 코칭과 맞춤 메시지로 <strong>재참여</strong>를 이끌었습니다. 사업장 현장에서는 질환 관리 방법과 건강 측정기기 연동 방법을 교육했습니다.</p></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><p><strong>기업·기관 10곳</strong>의 임직원 건강관리 코칭을 담당했습니다. 2024년 현대자동차 건강관리 프로그램(12주, 전체 참여자 183명)에서 참여 전후 측정값이 있는 혈압관리 참여자 41명은 평균 수축기 혈압이 <strong>5.9&nbsp;mmHg</strong> 낮아졌습니다. 혈당관리 참여자 20명은 평균 공복혈당이 <strong>13.2&nbsp;mg/dL</strong> 낮아졌고, 위험 등급(공복혈당 126&nbsp;mg/dL 이상)에 해당하는 비율도 <strong>60%에서 25%</strong>로 줄었습니다.<br><br>2026년 현대자동차 건강관리 프로그램에는 모집 인원 150명 중 <strong>148명(98.7%)</strong>이 참여했습니다. 헬스케어 콘텐츠와 카드뉴스를 <strong>500건 이상</strong> 제작했고, 같은 해 롯데케미칼과 현대자동차 사업장에서 현장 교육을 진행했습니다.</p></div>
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>혈압계·체중계 연동을 어려워하는 임직원은 프로그램 참여 저조</li><li>이용 불편 해소와 함께 근무 환경·건강 상태를 고려한 개별 코칭 필요</li></ul></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·당뇨·이상지질혈증별 <strong>12주 집중관리 프로토콜</strong> 설계, 주차별 챌린지·동기부여 메시지 제작</li><li>1:1 건강 코칭 수행, 메디코치 교육·업무 관리</li><li>참여 저조 임직원 직접 인터뷰로 원인 파악, 개별 코칭·맞춤 메시지로 <strong>재참여</strong> 유도</li><li>사업장 현장 교육 (질환 관리, 건강 측정기기 연동)</li></ul></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기업·기관 <strong>10곳</strong> 임직원 건강관리 코칭</li><li>2024 현대자동차(12주, 183명): 혈압관리 41명 평균 수축기 혈압 <strong>5.9&nbsp;mmHg</strong> 감소</li><li>혈당관리 20명 평균 공복혈당 <strong>13.2&nbsp;mg/dL</strong> 감소, 위험 등급(126&nbsp;mg/dL 이상) 비율 <strong class="nw">60% → 25%</strong></li><li>2026 현대자동차 모집 150명 중 <strong class="nw">148명(98.7%)</strong> 참여</li><li>헬스케어 콘텐츠·카드뉴스 <strong>500건 이상</strong> 제작, 2026년 롯데케미칼·현대자동차 현장 교육</li></ul></div>
         </div>
         <div class="tags"><span class="tag"><b>12주</b>집중관리</span><span class="tag">기업·기관<b>10곳</b>건강관리 코칭</span><span class="tag">공복혈당 평균<b>13.2&nbsp;mg/dL 감소</b></span><span class="tag">모집 150명 중<b>148명</b>참여</span><span class="tag">콘텐츠<b>500건 이상</b></span><span class="tag">2026년 현장 교육<b>2곳</b></span></div>
       </div>
@@ -800,7 +808,7 @@ dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;b
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="sec-label"><b>05</b>/ 연락처</p>
-    <h2>연락처</h2>
+    <h2>Contact</h2>
     <p class="lede">헬스케어 서비스 기획과 프로젝트에 관한 문의는 아래 연락처로 부탁드립니다.</p>
     <div class="reach">
       <a class="mail" href="mailto:glwl9798@gmail.com">glwl9798@gmail.com</a>
