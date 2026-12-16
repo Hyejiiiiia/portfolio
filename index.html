@@ -447,6 +447,82 @@ dialog.zoom button{border-radius:8px}
 }
 @media print{.more > summary{display:none}}
 
+/* ── 버전 10: 디자인 다듬기(12/16 개선안) ── */
+/* 1. 헤더: 표지 위에서는 어둡게(.is-dark), 지나면 밝게 */
+.nav{transition:background-color .25s,border-color .25s}
+.nav .links a{font-size:15px}
+.nav .cta{border-radius:8px}
+.nav.is-dark{background:transparent;border-bottom-color:rgba(255,255,255,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.is-dark .me b{color:#fff}
+.nav.is-dark .me span{color:rgba(255,255,255,.62)}
+.nav.is-dark .links a{color:rgba(255,255,255,.72)}
+.nav.is-dark .links a:hover,.nav.is-dark .links a[aria-current="true"]{color:#fff;border-bottom-color:#1FD6C8}
+.nav.is-dark .cta{background:#fff;color:#171817}
+/* 2. 표지 */
+.cover .kicker{font-weight:600}
+.cover h1{font-weight:800;font-size:clamp(52px,7.2vw,104px)}
+.cover .what{font-size:clamp(24px,3vw,40px);font-weight:700;letter-spacing:-.035em}
+.cover .lead-line{font-size:20px;font-weight:500;color:rgba(255,255,255,.86);margin-top:28px}
+.cover .who{font-size:15px;font-weight:500;color:rgba(255,255,255,.62);margin-top:10px}
+.cover .apps b{font-size:15px}
+.cover .apps .ico{width:40px;height:40px;border-radius:8px}
+.cover .apps small{color:rgba(255,255,255,.62)}
+/* 3. 프로젝트 카드: 브랜드 색은 아이콘·인용구 선·탭 밑줄에만 */
+.proj{border:1px solid var(--rule);box-shadow:0 1px 2px rgba(23,24,23,.03)}
+.p-bar{background:#fff;color:var(--ink);padding:28px 32px 24px;box-shadow:none;border-bottom:1px solid var(--rule)}
+.p-bar .ico{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.p-bar .ico.mono{font-size:17px}
+.p-bar h3{font-size:32px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.p-bar .what{font-size:15px;font-weight:500;color:var(--sub)}
+.p-bar .when{font-size:15px;font-weight:600;color:var(--sub)}
+.tag{border-radius:4px;font-weight:600;padding:4px 8px}
+.tag.t{background:#E3F5F3}
+.quote{border-left-width:3px}
+.quote p{font-weight:700}
+.quote footer{font-size:15px}
+.meta{border-top-width:1px}
+.meta dt{font-weight:600}
+/* 4. 이미지 넘기기 */
+.car-view{background:#FAF8F4;border:1px solid var(--rule);border-radius:8px}
+.slide.shots img{border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.car-ctrl .arrow{width:44px;height:44px}
+.car-dots{gap:0}
+.car-dots button{position:relative;width:28px;height:44px;background:transparent}
+.car-dots button::before{content:"";position:absolute;left:4px;top:20px;width:20px;height:4px;border-radius:999px;background:#D9D3C7}
+.car-dots button[aria-current="true"]{background:transparent}
+.car-dots button[aria-current="true"]::before{background:var(--ink)}
+.car-cap{font-size:15px}
+/* 5. 배경·업무·성과 세 칸 */
+.pss{gap:32px}
+.pss > div{padding-top:20px;gap:0}
+.pss h4,.pss .res h4{background:none;font-size:13px;font-weight:700;color:var(--ink-2);padding:0 0 10px;border-bottom:1px solid var(--ink);border-radius:0}
+.pss h4 i{color:var(--faint);font-variant-numeric:tabular-nums}
+.pss ul,.pss p,.pss .res ul,.pss .res p{background:none;padding:14px 0 0;border-radius:0}
+.pss li{font-size:15px;line-height:1.7}
+.pss li::before{background:#B9B4AA}
+.pss .res{background:#E9F6F4;border-radius:8px;padding:20px 22px 22px}
+.pss .res h4{color:var(--teal-text);border-bottom-color:var(--teal-text)}
+.pss .res h4 i{color:var(--teal-text);opacity:1}
+.pss .res li::before{background:var(--teal-text)}
+.dec-row > div{background:#FAF8F4}
+.dec-row .r{background:#E9F6F4}
+.proc .ai-flow li{background:#FAF8F4}
+/* 6. 카드 아래: 숫자는 조용한 한 줄, 하단 정보 줄은 없음 */
+.p-body > .tags{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);gap:4px 20px}
+.p-body > .tags .tag{background:none;padding:0;border-radius:0;font-size:13px;font-weight:500;color:var(--faint)}
+.p-body > .tags .tag b{font-weight:700;color:var(--ink)}
+.p-body{padding-bottom:30px}
+.sum + .tags{margin-top:16px}
+@media (max-width:760px){
+  .p-bar{padding:20px 20px 18px}
+  .p-bar > div{flex:1 1 0;min-width:0}
+  .p-bar h3{font-size:26px}
+  .cover .lead-line{font-size:17px}
+  .pss{gap:20px}
+  .pss .res{padding:18px 18px 20px}
+  .p-body{padding-bottom:24px}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car-track{transition:none}}
 
 /* 반응형 */
@@ -611,8 +687,8 @@ dialog.zoom button{border-radius:8px}
     </nav>
 
     <!-- 01 Planning Kit -->
-    <article class="proj" id="pk" style="--brand:#00BAB3;--brand-ink:#171817;--brand-soft:#E3F6F4">
-      <header class="p-bar"><span class="ico mono" style="--i:44px;background:#fff;color:#171817" aria-hidden="true">PK</span><div><h3>Planning Kit</h3><p class="what">AI 화면 설계 플러그인 · 사내 기획 도구</p></div><span class="when">2026.07 – 2026.10</span></header>
+    <article class="proj" data-foot="Huray Healthcare 사내 도구 | Planning Kit" data-no="01" id="pk" style="--brand:#00BAB3;--brand-ink:#171817;--brand-soft:#E3F6F4">
+      <header class="p-bar"><span class="ico mono" style="--i:44px;background:var(--ink);color:#fff" aria-hidden="true">PK</span><div><h3>Planning Kit</h3><p class="what">AI 화면 설계 플러그인 · 사내 기획 도구</p></div><span class="when">2026.07 – 2026.10</span></header>
       <div class="p-body">
         <div class="p-meta-row"><span class="tag t">자체 개발</span><span class="tag">사내 배포</span><span class="tag">기획팀 전원 도입</span></div>
         <blockquote class="quote"><p>AI 화면 설계 산출물 표준화, 기획 프로세스 자동화</p><footer>사내 마켓플레이스 배포 · v1.4.2</footer></blockquote>
@@ -653,9 +729,9 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>ONDA 프로젝트에서 AI로 화면을 설계하며 공통 규약의 필요성 확인</li><li>AI로 화면 설계 속도는 빨라졌으나, 기획자마다 프롬프트·문서 형식이 달라 산출물 품질 편차 발생</li><li>화면 식별 기준이 없어 정책 변경 시 연관 문서 수정 누락 위험</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>화면 설계 공통 규약을 <strong>스킬 5개·에이전트 4개</strong>로 나눠 AI 플러그인으로 구현</li><li>화면 ID 기준으로 정책 문서·HTML 와이어프레임·흐름도·폴더 구조 연결</li><li>변경사항 반영과 규약 검증은 전용 에이전트로 분리</li><li><strong>20페이지</strong> 설치 가이드 제작, 실습 교육 진행</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기획 작업 시간 <strong>25% 이상</strong> 단축</li><li>화면 문서 규약 준수율 <strong class="nw">55% → 100%</strong>, 흐름도 <strong class="nw">40% → 100%</strong> (시나리오 7개·26회 비교)</li><li>기획팀 전원 실무 활용, 챙겨요 v1.3 이후 업데이트 기획부터 적용</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>ONDA 프로젝트에서 AI로 화면을 설계하며 공통 규약의 필요성 확인</li><li>AI로 화면 설계 속도는 빨라졌으나, 기획자마다 프롬프트·문서 형식이 달라 산출물 품질 편차 발생</li><li>화면 식별 기준이 없어 정책 변경 시 연관 문서 수정 누락 위험</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>화면 설계 공통 규약을 <strong>스킬 5개·에이전트 4개</strong>로 나눠 AI 플러그인으로 구현</li><li>화면 ID 기준으로 정책 문서·HTML 와이어프레임·흐름도·폴더 구조 연결</li><li>변경사항 반영과 규약 검증은 전용 에이전트로 분리</li><li><strong>20페이지</strong> 설치 가이드 제작, 실습 교육 진행</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>기획 작업 시간 <strong>25% 이상</strong> 단축</li><li>화면 문서 규약 준수율 <strong class="nw">55% → 100%</strong>, 흐름도 <strong class="nw">40% → 100%</strong> (시나리오 7개·26회 비교)</li><li>기획팀 전원 실무 활용, 챙겨요 v1.3 이후 업데이트 기획부터 적용</li></ul></div>
         </div>
         <div class="proc"><p class="blk-h">화면 설계 프로세스<span>ONDA 프로젝트에서 시작해 Planning Kit으로 표준화</span></p>
           <ol class="ai-flow" aria-label="화면 설계 프로세스">
@@ -669,11 +745,10 @@ dialog.zoom button{border-radius:8px}
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>공통 규약을 문서로만 나누면 기획자마다 적용 정도가 다름. 같은 시나리오를 스킬 없이 작성하면 규약 준수율 <strong>55%</strong></p></div><div><small>결정</small><p>규약을 플러그인(스킬·에이전트)으로 만들어 작성 단계에서 바로 적용하고, 화면 ID를 모든 산출물의 연결 기준으로 지정</p></div><div class="r"><small>결과</small><p>규약 준수율 <strong>100%</strong>, 기획팀 전원 실무 활용</p></div></div></div>
         <div class="tags"><span class="tag">화면 문서 규약 준수율<b>55% → 100%</b></span><span class="tag">스킬<b>5개</b></span><span class="tag">에이전트<b>4개</b></span><span class="tag">설치 가이드<b>20페이지</b></span></div>
       </div>
-      <footer class="p-foot"><span>Huray Healthcare 사내 도구 | Planning Kit</span><span>01</span></footer>
     </article>
 
     <!-- 02 MY REJURAN -->
-    <article class="proj" id="rj" style="--brand:#00BAB3;--brand-ink:#00807A;--brand-soft:#E3F6F4">
+    <article class="proj" data-foot="PharmaResearch × Huray Healthcare | MY REJURAN" data-no="02" id="rj" style="--brand:#00BAB3;--brand-ink:#00807A;--brand-soft:#E3F6F4">
       <header class="p-bar"><img class="ico" src="assets/icons/rejuran.png" alt="MY REJURAN 앱 아이콘" style="--i:44px"><div><h3>MY REJURAN</h3><p class="what">리쥬란 시술 고객 멤버십 앱 · 파마리서치</p></div><span class="when">2026.07 – 2026.12</span></header>
       <div class="p-body">
         <div class="p-meta-row"><span class="tag t">신규 서비스 구축</span><span class="tag">앱·어드민 기획 전담</span><span class="tag">2026.12 출시</span></div>
@@ -697,9 +772,9 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>웹 정품 인증으로 인증할 때마다 로그인·정보 입력 반복</li><li>블로그 후기 <strong>324건</strong> 분석 결과, 포인트를 교환했다는 후기 <strong>0건</strong></li><li>월 최대 <strong>60P</strong> 적립에 <strong>100P</strong>부터 교환 가능해, 첫 교환까지 최소 두 달 소요</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>사용자 여정 5단계에서 <strong>페인포인트 21건</strong> 도출, 앱에서 해결 가능한 <strong>13건</strong> 반영</li><li>여러 제품 연속 인증, 병원 QR 입력, 인증 실패 원인별 안내 설계</li><li>리워드 적립 한도 <strong class="nw">월 100P·연 400P</strong>, 최소 교환 단위 <strong>30P</strong>로 개편</li><li>어드민 개인정보 기본 마스킹, 열람 사유 기록 정책 적용</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>착수 <strong>5개월</strong> 만에 앱·어드민 출시 (2026.12.07)</li><li>출시 후 8일간 신규 가입 <strong>약&nbsp;5,700명</strong>, 정품 인증 <strong>약&nbsp;3만&nbsp;4천&nbsp;건</strong>, DAU <strong>1,500명&nbsp;이상</strong></li><li>신규 가입자 <strong>90%&nbsp;이상</strong> 첫 정품 인증 완료</li><li>앱 108개·웹 14개 화면 기획, 4개 언어 지원</li><li>운영 매뉴얼 제작 (앱 26페이지, 어드민 43페이지)</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>웹 정품 인증으로 인증할 때마다 로그인·정보 입력 반복</li><li>블로그 후기 <strong>324건</strong> 분석 결과, 포인트를 교환했다는 후기 <strong>0건</strong></li><li>월 최대 <strong>60P</strong> 적립에 <strong>100P</strong>부터 교환 가능해, 첫 교환까지 최소 두 달 소요</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>사용자 여정 5단계에서 <strong>페인포인트 21건</strong> 도출, 앱에서 해결 가능한 <strong>13건</strong> 반영</li><li>여러 제품 연속 인증, 병원 QR 입력, 인증 실패 원인별 안내 설계</li><li>리워드 적립 한도 <strong class="nw">월 100P·연 400P</strong>, 최소 교환 단위 <strong>30P</strong>로 개편</li><li>어드민 개인정보 기본 마스킹, 열람 사유 기록 정책 적용</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>착수 <strong>5개월</strong> 만에 앱·어드민 출시 (2026.12.07)</li><li>출시 후 8일간 신규 가입 <strong>약&nbsp;5,700명</strong>, 정품 인증 <strong>약&nbsp;3만&nbsp;4천&nbsp;건</strong>, DAU <strong>1,500명&nbsp;이상</strong></li><li>신규 가입자 <strong>90%&nbsp;이상</strong> 첫 정품 인증 완료</li><li>앱 108개·웹 14개 화면 기획, 4개 언어 지원</li><li>운영 매뉴얼 제작 (앱 26페이지, 어드민 43페이지)</li></ul></div>
         </div>
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>월 최대 60P 적립에 100P부터 교환하는 구조라 첫 교환까지 최소 두 달. 블로그 후기 324건 중 교환 사례 <strong>0건</strong></p></div><div><small>결정</small><p>최소 교환 단위를 <strong>30P</strong>로 낮추고, 적립 한도를 월 100P·연 400P로 조정</p></div><div class="r"><small>결과</small><p>첫 교환까지 걸리는 기간 단축, 출시 후 8일간 신규 가입자 <strong>90% 이상</strong> 첫 정품 인증 완료</p></div></div></div>
         <div class="asis">
@@ -711,11 +786,10 @@ dialog.zoom button{border-radius:8px}
         </div>
         <div class="tags"><span class="tag">출시 초기 DAU<b>1,500명 이상</b></span><span class="tag">화면<b>122개</b></span><span class="tag">요구사항<b>62건</b></span><span class="tag">테스트 케이스<b>783건</b></span><span class="tag">페인포인트<b>21건</b></span><span class="tag">지원 언어<b>4개</b></span></div>
       </div>
-      <footer class="p-foot"><span>PharmaResearch × Huray Healthcare | MY REJURAN</span><span>02</span></footer>
     </article>
 
     <!-- 03 챙겨요 -->
-    <article class="proj" id="cg" style="--brand:#F57800;--brand-ink:#B95600;--brand-soft:#FDEEDF">
+    <article class="proj" data-foot="Huray Healthcare | 챙겨요" data-no="03" id="cg" style="--brand:#F57800;--brand-ink:#B95600;--brand-soft:#FDEEDF">
       <header class="p-bar"><img class="ico" src="assets/icons/chaenggyeoyo.png" alt="챙겨요 앱 아이콘" style="--i:44px"><div><h3>챙겨요</h3><p class="what">가족 건강관리 앱 · 휴레이헬스케어 신규 서비스</p></div><span class="when">2026.02 – 2026.07</span></header>
       <div class="p-body">
         <div class="p-meta-row"><span class="tag t">신규 서비스 구축</span><span class="tag">기획 리드</span><span class="tag">2026.06 출시</span></div>
@@ -738,18 +812,17 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>부모: 자녀에게 부담 주지 않으면서 관심받기를 원함</li><li>자녀: 매일 연락하지 않아도 부모의 건강 상태를 알고 싶어 함</li><li>수치 위주·한쪽 공유는 감시나 간섭으로 느껴질 수 있음</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>건강정보 <strong>공유 범위와 메시지 말투</strong>를 기획의 핵심 기준으로 설정</li><li>걸음·혈압·혈당·수면·식사 데이터를 발생 유형, 공유 여부, 수치 구간별로 나눠 카드 노출 정책 설계</li><li>넛지 메시지 <strong>59종</strong> 기획, 푸시 알림과 연결</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기획 리드로 PRD부터 QA, 스토어 심사, 출시까지 담당</li><li>PRD v0.7(2월) 이후 <strong>약 4개월</strong> 만에 출시 (6월 10일), 7월 20일 v1.3 배포</li><li>QA 이슈 <strong>140건 이상</strong> 식별, Jira로 관리</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>부모: 자녀에게 부담 주지 않으면서 관심받기를 원함</li><li>자녀: 매일 연락하지 않아도 부모의 건강 상태를 알고 싶어 함</li><li>수치 위주·한쪽 공유는 감시나 간섭으로 느껴질 수 있음</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>건강정보 <strong>공유 범위와 메시지 말투</strong>를 기획의 핵심 기준으로 설정</li><li>걸음·혈압·혈당·수면·식사 데이터를 발생 유형, 공유 여부, 수치 구간별로 나눠 카드 노출 정책 설계</li><li>넛지 메시지 <strong>59종</strong> 기획, 푸시 알림과 연결</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>기획 리드로 PRD부터 QA, 스토어 심사, 출시까지 담당</li><li>PRD v0.7(2월) 이후 <strong>약 4개월</strong> 만에 출시 (6월 10일), 7월 20일 v1.3 배포</li><li>QA 이슈 <strong>140건 이상</strong> 식별, Jira로 관리</li></ul></div>
         </div>
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>혈압·혈당 같은 수치를 그대로 공유하면 건강관리가 감시나 간섭으로 느껴질 수 있음</p></div><div><small>결정</small><p>수치 한 번으로 경고하지 않고 변화 흐름 중심으로 알리는 원칙을 PRD에 세우고, 공유 범위와 말투를 카드·메시지 설계 기준으로 적용</p></div><div class="r"><small>결과</small><p>넛지 메시지 <strong>59종</strong>, 발생 유형·공유 여부·수치 구간별 카드 노출 정책 수립</p></div></div></div>
         <div class="tags"><span class="tag">MVP 화면<b>36개</b></span><span class="tag">넛지 메시지<b>59종</b></span><span class="tag">테스트 케이스<b>174건</b></span><span class="tag">QA 이슈<b>140건 이상</b></span></div>
       </div>
-      <footer class="p-foot"><span>Huray Healthcare | 챙겨요</span><span>03</span></footer>
     </article>
 
     <!-- 04 ONDA -->
-    <article class="proj" id="od" style="--brand:#2DB65D;--brand-ink:#1C7F43;--brand-soft:#E5F5EA">
+    <article class="proj" data-foot="산업통상자원부 R&amp;D · 5개 기관 컨소시엄 × Huray Healthcare | ONDA" data-no="04" id="od" style="--brand:#2DB65D;--brand-ink:#1C7F43;--brand-soft:#E5F5EA">
       <header class="p-bar"><img class="ico" src="assets/icons/onda.png" alt="ONDA 앱 아이콘" style="--i:44px"><div><h3>ONDA</h3><p class="what">중증질환 환자 회복·돌봄 앱 · 산업통상자원부 R&amp;D</p></div><span class="when">2026.06 – 2026.12</span></header>
       <div class="p-body">
         <p class="sum">ONDA는 5개 기관이 함께 쓰는 중증질환 환자 회복·돌봄 앱입니다. 화면 37개를 AI 워크플로우로 설계했고, 앱은 2026년 9월 출시되었습니다.</p>
@@ -774,18 +847,17 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>5개 기관이 함께 쓰는 앱으로, 기관마다 연구 대상·설문·메인 화면 요구사항이 다름</li><li>주 사용자가 고령층이라 로그인과 이용 절차 최소화 필요</li><li>기관·상태별 화면 <strong>100개 이상</strong>을 AI로 설계할 때, 20개를 넘으면 앞서 정한 설계 내용 누락</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>기관별 메뉴·설문을 설정값으로 구분</li><li><strong>연구번호·생년월일</strong>만으로 로그인하도록 설계</li><li>QoR-15K, EQ-5D, WHODAS 2.0 등 임상 평가도구 응답 화면 기획</li><li>공통 정보·메뉴 구조 문서를 분리하고, 화면 단위로 정책 문서·HTML 와이어프레임 작성</li><li>Git 브랜치·PR로 정책 변경 이력과 검토 과정 관리</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>화면 <strong>37개</strong>(화면 ID 기준) 설계</li><li>정책 문서 <strong>29건</strong>, HTML 와이어프레임 <strong>139개</strong>(기관·상태별 화면 110개 포함), 앱 테스트 케이스 <strong>197건</strong></li><li>참여 초기(6월 8일) 로그인·설문·돌봄 핵심 기능 프로토타입 <strong>하루 만에</strong> 구현</li><li>2026년 9월 앱 출시</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>5개 기관이 함께 쓰는 앱으로, 기관마다 연구 대상·설문·메인 화면 요구사항이 다름</li><li>주 사용자가 고령층이라 로그인과 이용 절차 최소화 필요</li><li>기관·상태별 화면 <strong>100개 이상</strong>을 AI로 설계할 때, 20개를 넘으면 앞서 정한 설계 내용 누락</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>기관별 메뉴·설문을 설정값으로 구분</li><li><strong>연구번호·생년월일</strong>만으로 로그인하도록 설계</li><li>QoR-15K, EQ-5D, WHODAS 2.0 등 임상 평가도구 응답 화면 기획</li><li>공통 정보·메뉴 구조 문서를 분리하고, 화면 단위로 정책 문서·HTML 와이어프레임 작성</li><li>Git 브랜치·PR로 정책 변경 이력과 검토 과정 관리</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>화면 <strong>37개</strong>(화면 ID 기준) 설계</li><li>정책 문서 <strong>29건</strong>, HTML 와이어프레임 <strong>139개</strong>(기관·상태별 화면 110개 포함), 앱 테스트 케이스 <strong>197건</strong></li><li>참여 초기(6월 8일) 로그인·설문·돌봄 핵심 기능 프로토타입 <strong>하루 만에</strong> 구현</li><li>2026년 9월 앱 출시</li></ul></div>
         </div>
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>5개 기관의 요구가 달라, 기관마다 화면을 따로 만들면 화면 수와 유지보수 부담이 커짐</p></div><div><small>결정</small><p>화면은 하나로 두고 기관 설정값으로 노출 모듈만 바꾸도록 설계(코드 분기 없이). 로그인은 연구번호·생년월일로 단순화</p></div><div class="r"><small>결과</small><p>메인 홈 화면 ID 1개로 기관 설정 4종 운영, 2026년 9월 출시</p></div></div></div>
         </div></details>
       </div>
-      <footer class="p-foot"><span>산업통상자원부 R&amp;D · 5개 기관 컨소시엄 × Huray Healthcare | ONDA</span><span>04</span></footer>
     </article>
 
     <!-- 05 밸런스 -->
-    <article class="proj" id="bl" style="--brand:#4830F2;--brand-ink:#3A26CC;--brand-soft:#ECE9FE">
+    <article class="proj" data-foot="Huray Healthcare | 밸런스" data-no="05" id="bl" style="--brand:#4830F2;--brand-ink:#3A26CC;--brand-soft:#ECE9FE">
       <header class="p-bar"><img class="ico" src="assets/icons/balance.png" alt="밸런스 앱 아이콘" style="--i:44px"><div><h3>밸런스</h3><p class="what">AI 건강관리 앱 · 휴레이헬스케어 자체 서비스</p></div><span class="when">2023.09 – 현재</span></header>
       <div class="p-body">
         <p class="sum">밸런스는 휴레이헬스케어의 AI 건강관리 앱입니다. 고혈압·혈당·수면 건강·이상지질혈증 관리 프로토콜 4종과 AI 맞춤 메시지 프롬프트를 설계했습니다.</p>
@@ -835,17 +907,16 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>건강 데이터 기록·조회만으로는 자신의 상태에 맞는 관리 방법을 판단하기 어려움</li><li>쌓인 데이터를 바탕으로 개인별 목표와 실천 과제를 제시하는 서비스 정책 필요</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·혈당·수면 건강·이상지질혈증 관리 프로토콜 <strong>4종</strong> 설계</li><li>고혈압: 기초 설문 점수로 <strong>위험군 3단계</strong> 분류, 관리 테마 추천</li><li>혈당: 식사·식후 혈당 기록으로 식습관을 개선하는 <strong>28일</strong> 프로그램</li><li>AI 맞춤 메시지 프롬프트, 생활습관별 콘텐츠 자동 노출 정책 설계</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>2024년 4월 앱 출시</li><li><strong>혈당 관리 프로그램</strong>(v1.3.0, 2024.11), <strong>혈압 관리 프로그램</strong>(v1.4.0, 2024.12) 추가</li><li>삼성서울병원 PGHD 수면 PoC, 삼성전자 임직원 One Health 4주 생활습관 프로토콜 기획 참여</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>건강 데이터 기록·조회만으로는 자신의 상태에 맞는 관리 방법을 판단하기 어려움</li><li>쌓인 데이터를 바탕으로 개인별 목표와 실천 과제를 제시하는 서비스 정책 필요</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·혈당·수면 건강·이상지질혈증 관리 프로토콜 <strong>4종</strong> 설계</li><li>고혈압: 기초 설문 점수로 <strong>위험군 3단계</strong> 분류, 관리 테마 추천</li><li>혈당: 식사·식후 혈당 기록으로 식습관을 개선하는 <strong>28일</strong> 프로그램</li><li>AI 맞춤 메시지 프롬프트, 생활습관별 콘텐츠 자동 노출 정책 설계</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>2024년 4월 앱 출시</li><li><strong>혈당 관리 프로그램</strong>(v1.3.0, 2024.11), <strong>혈압 관리 프로그램</strong>(v1.4.0, 2024.12) 추가</li><li>삼성서울병원 PGHD 수면 PoC, 삼성전자 임직원 One Health 4주 생활습관 프로토콜 기획 참여</li></ul></div>
         </div>
         </div></details>
       </div>
-      <footer class="p-foot"><span>Huray Healthcare | 밸런스</span><span>05</span></footer>
     </article>
 
     <!-- 06 헬스투두 -->
-    <article class="proj" id="ht" style="--brand:#694AE4;--brand-ink:#5536CF;--brand-soft:#EEEAFC">
+    <article class="proj" data-foot="Huray Healthcare | 헬스투두" data-no="06" id="ht" style="--brand:#694AE4;--brand-ink:#5536CF;--brand-soft:#EEEAFC">
       <header class="p-bar"><img class="ico" src="assets/icons/healthtodo.png" alt="헬스투두 앱 아이콘" style="--i:44px"><div><h3>헬스투두</h3><p class="what">기업 임직원 만성질환 관리 서비스</p></div><span class="when">2023.09 – 현재</span></header>
       <div class="p-body">
         <p class="sum">헬스투두는 기업 임직원 만성질환 관리 서비스입니다. 기업·기관 10곳의 코칭을 맡아 12주 집중관리 프로토콜을 설계했습니다.</p>
@@ -886,13 +957,12 @@ dialog.zoom button{border-radius:8px}
           <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
         </div>
         <div class="pss">
-          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><ul><li>혈압계·체중계 연동을 어려워하는 임직원은 프로그램 참여 저조</li><li>이용 불편 해소와 함께 근무 환경·건강 상태를 고려한 개별 코칭 필요</li></ul></div>
-          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·당뇨·이상지질혈증별 <strong>12주 집중관리 프로토콜</strong> 설계, 주차별 챌린지·동기부여 메시지 제작</li><li>1:1 건강 코칭 수행, 메디코치 교육·업무 관리</li><li>참여 저조 임직원 직접 인터뷰로 원인 파악, 개별 코칭·맞춤 메시지로 <strong>재참여</strong> 유도</li><li>사업장 현장 교육 (질환 관리, 건강 측정기기 연동)</li></ul></div>
-          <div class="res"><h4><i>③</i>주요 성과</h4><ul><li>기업·기관 <strong>10곳</strong> 임직원 건강관리 코칭</li><li>2024 현대자동차(12주, 183명): 혈압관리 41명 평균 수축기 혈압 <strong>5.9&nbsp;mmHg</strong> 감소</li><li>혈당관리 20명 평균 공복혈당 <strong>13.2&nbsp;mg/dL</strong> 감소, 위험 등급(126&nbsp;mg/dL 이상) 비율 <strong class="nw">60% → 25%</strong></li><li>2026 현대자동차 모집 150명 중 <strong class="nw">148명(98.7%)</strong> 참여</li><li>헬스케어 콘텐츠·카드뉴스 <strong>500건 이상</strong> 제작, 2026년 롯데케미칼·현대자동차 현장 교육</li></ul></div>
+          <div><h4><i>01</i>기획 배경 및 문제 정의</h4><ul><li>혈압계·체중계 연동을 어려워하는 임직원은 프로그램 참여 저조</li><li>이용 불편 해소와 함께 근무 환경·건강 상태를 고려한 개별 코칭 필요</li></ul></div>
+          <div><h4><i>02</i>주요 기획 및 수행 업무</h4><ul><li>고혈압·당뇨·이상지질혈증별 <strong>12주 집중관리 프로토콜</strong> 설계, 주차별 챌린지·동기부여 메시지 제작</li><li>1:1 건강 코칭 수행, 메디코치 교육·업무 관리</li><li>참여 저조 임직원 직접 인터뷰로 원인 파악, 개별 코칭·맞춤 메시지로 <strong>재참여</strong> 유도</li><li>사업장 현장 교육 (질환 관리, 건강 측정기기 연동)</li></ul></div>
+          <div class="res"><h4><i>03</i>주요 성과</h4><ul><li>기업·기관 <strong>10곳</strong> 임직원 건강관리 코칭</li><li>2024 현대자동차(12주, 183명): 혈압관리 41명 평균 수축기 혈압 <strong>5.9&nbsp;mmHg</strong> 감소</li><li>혈당관리 20명 평균 공복혈당 <strong>13.2&nbsp;mg/dL</strong> 감소, 위험 등급(126&nbsp;mg/dL 이상) 비율 <strong class="nw">60% → 25%</strong></li><li>2026 현대자동차 모집 150명 중 <strong class="nw">148명(98.7%)</strong> 참여</li><li>헬스케어 콘텐츠·카드뉴스 <strong>500건 이상</strong> 제작, 2026년 롯데케미칼·현대자동차 현장 교육</li></ul></div>
         </div>
         </div></details>
       </div>
-      <footer class="p-foot"><span>Huray Healthcare | 헬스투두</span><span>06</span></footer>
     </article>
   </div>
 </section>
@@ -976,6 +1046,9 @@ dialog.zoom button{border-radius:8px}
   function refit(){fits.forEach(function(f){f();});}
   window.addEventListener("resize",refit);
   if(mq.addEventListener)mq.addEventListener("change",refit);
+  // 표지가 화면 위쪽에 있는 동안은 헤더를 어둡게
+  var nav=document.querySelector(".nav"),cover=document.querySelector(".cover");
+  if(nav&&cover&&"IntersectionObserver" in window){new IntersectionObserver(function(es){nav.classList.toggle("is-dark",es[0].isIntersecting);},{rootMargin:"0px 0px -92% 0px"}).observe(cover);}
   // 인쇄할 때는 접은 프로젝트를 모두 펼친다
   window.addEventListener("beforeprint",function(){[].forEach.call(document.querySelectorAll("details.more"),function(d){d.open=true;});});
 
