@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손혜지 | 헬스케어 서비스 기획</title>
+<meta name="description" content="임상 경험을 바탕으로 헬스케어 서비스의 정책과 사용자 경험을 설계합니다. 간호사 경력 5년, 헬스케어 서비스 기획 3년. 신규 앱 4건 출시와 AI 화면 설계 도구 Planning Kit 개발.">
+<!-- 검색 노출 막기: 링크를 받은 사람만 보도록 검색엔진 색인에서 뺀다 -->
+<meta name="robots" content="noindex, nofollow">
+<!-- 링크 미리보기(카카오톡·메일·링크드인). 배포 주소가 정해지면 tools/build_deploy.py의 SITE_URL로 절대 주소가 들어간다 -->
+<meta property="og:url" content="https://hyejiiiiia.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="손혜지 포트폴리오">
+<meta property="og:title" content="손혜지 | 헬스케어 서비스 기획 포트폴리오">
+<meta property="og:description" content="간호사 경력 5년 · 헬스케어 서비스 기획 3년. 신규 앱 4건 출시, AI 화면 설계 도구 Planning Kit 개발.">
+<meta property="og:image" content="https://hyejiiiiia.github.io/portfolio/assets/meta/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="손혜지 헬스케어 서비스 기획 포트폴리오 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1F1F">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/meta/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/meta/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/meta/icon-192.png">
+<link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 손혜지 포트폴리오 · 휴레이 기획 문서 스타일 (2026-12-10)
+   참고: 휴레이 Figma의 기획·리서치 장표. 종이색 바탕, 먹색 제목, 번호 붙은 섹션 라벨,
+   검은 단계 머리, 숫자 카드, AS-IS/TO-BE, 문서 하단 정보 줄. 표지는 [대괄호] 제목과 해시태그.
+   글꼴은 Pretendard 하나. */
+:root{
+  --paper:#F6F3ED;
+  --paper-2:#EEEAE2;
+  --sheet:#FFFFFF;
+  --ink:#171817;
+  --ink-2:#3E3F3D;
+  --sub:#5F5E59;
+  --faint:#706D67;
+  --rule:#E3DED4;
+  --cover:#1E1F1F;
+  --teal:#00BAB3;
+  --teal-text:#007570;
+  --gold:#C99A59;
+  --red:#C8323A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+.nw{white-space:nowrap}
+body{background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:#fff;padding:10px 14px}
+.skip:focus{left:12px}
+
+/* 상단 메뉴: 장표 머리줄처럼 */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(246,243,237,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.nav .me{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}
+.nav .me b{font-size:17px;font-weight:800;letter-spacing:-0.02em}
+.nav .me span{font-size:13px;font-weight:600;letter-spacing:-0.01em;color:var(--sub)}
+.nav .links{display:flex;gap:22px}
+.nav .links a{font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav .links a:hover,.nav .links a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.nav .cta{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:4px}
+
+/* 공통 */
+section{padding:112px 0}
+.sec-label{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--teal-text)}
+.sec-label b{color:var(--ink);font-weight:800;margin-right:6px}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-0.035em;line-height:1.32;margin-top:10px}
+.lede{font-size:17px;line-height:1.8;color:var(--sub);margin-top:14px;max-width:760px}
+.ico{flex:none;width:var(--i,40px);height:var(--i,40px);border-radius:23%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.ico.mono{display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:800;font-size:calc(var(--i,40px)*.34);box-shadow:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 7px;border-radius:3px;background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+.tag.t{background:#DDF5F3;color:var(--teal-text)}
+.tag.k{background:var(--ink);color:#fff}
+
+/* 표지 */
+.cover{background:var(--cover);color:#fff;padding:0;min-height:min(82vh,780px);display:flex;flex-direction:column}
+.cover .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:56px;width:100%}
+.cover .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.62)}
+.cover h1{font-size:clamp(64px,11vw,168px);font-weight:900;letter-spacing:-0.05em;line-height:1;margin-top:18px}
+.cover .what{font-size:clamp(28px,4.4vw,62px);font-weight:800;letter-spacing:-0.04em;color:#1FD6C8;margin-top:14px;line-height:1.15}
+.cover .tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:clamp(15px,1.5vw,19px);font-weight:600;color:rgba(255,255,255,.78)}
+.cover .who{margin-top:16px;font-size:17px;font-weight:600;color:rgba(255,255,255,.82)}
+.cover .apps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:auto;padding-top:56px}
+.cover .apps a{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);text-decoration:none}
+.cover .apps a:hover b{color:#1FD6C8}
+.cover .apps b{display:block;font-size:14px;font-weight:700;white-space:nowrap}
+.cover .apps small{display:block;font-size:13px;color:rgba(255,255,255,.66);margin-top:1px}
+.cover .ico{box-shadow:none}
+
+/* 01 소개 */
+.intro h2{font-size:clamp(28px,3.8vw,46px);max-width:900px}
+.intro .text{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px;max-width:1040px}
+.intro .text p{font-size:17px;line-height:1.85;color:var(--ink-2)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
+.num{display:flex;align-items:center;gap:20px;background:var(--sheet);border-radius:6px;padding:26px 28px}
+.num b{font-size:clamp(40px,4.6vw,58px);font-weight:800;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num b small{font-size:.36em;font-weight:800;margin-left:3px;letter-spacing:0}
+.num span{font-size:15px;font-weight:700;line-height:1.45}
+.num.c2 b{color:var(--teal)}
+.num.c3 b{color:var(--gold)}
+.num b.wide{font-size:clamp(30px,3.3vw,42px)}
+.journey{margin-top:72px}
+.journey .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.journey .hd h3{font-size:22px;font-weight:800;letter-spacing:-0.03em}
+.journey .hd p{font-size:15px;color:var(--sub);max-width:560px}
+.jmap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.jcol{display:flex;flex-direction:column;gap:8px}
+.jhead{background:var(--ink);color:#fff;border-radius:4px;padding:12px 14px}
+.jhead b{display:block;font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.jhead small{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.jcard{flex:1;background:var(--sheet);border-radius:4px;padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.jcard p{font-size:15px;line-height:1.6;color:var(--ink-2)}
+.jcard .app{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.str{background:var(--sheet);border-radius:6px;padding:26px 26px 22px}
+.str .tag{margin-bottom:14px}
+.str h3{font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.4}
+.str > p{font-size:15px;line-height:1.7;color:var(--sub);margin-top:8px}
+.str ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:14px}
+.str li{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.str li em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--faint);margin-bottom:2px}
+
+/* 02 AI로 일하는 방식: 검은 콜아웃 */
+.ai{padding-top:0}
+.ai-box{background:var(--ink);color:#fff;border-radius:8px;padding:56px 56px 48px}
+.ai-box .sec-label{color:#1FD6C8}
+.ai-box .sec-label b{color:#fff}
+.ai-box h2{color:#fff}
+.ai-box .lede{color:rgba(255,255,255,.72)}
+.ai-flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:36px}
+.ai-flow li{background:#262726;border-radius:4px;padding:16px 16px 18px}
+.ai-flow i{font-style:normal;font-size:13px;font-weight:800;color:#1FD6C8}
+.ai-flow b{display:block;font-size:16px;font-weight:800;letter-spacing:-0.02em;margin-top:6px}
+.ai-flow span{display:block;font-size:14px;line-height:1.55;color:rgba(255,255,255,.72);margin-top:6px}
+.ai-nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid #333433}
+.ai-nums div{padding:22px 22px 0 0}
+.ai-nums div+div{padding-left:22px;border-left:1px solid #333433}
+.ai-nums b{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1.05}
+.ai-nums b.wide{white-space:nowrap;font-size:clamp(26px,2.9vw,38px)}
+.ai-nums b small{font-size:.4em;font-weight:800;margin-left:3px;letter-spacing:0;color:rgba(255,255,255,.6)}
+.ai-nums div:nth-child(1) b{color:#1FD6C8}
+.ai-nums div:nth-child(3) b{color:var(--gold)}
+.ai-nums p{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.76);margin-top:10px}
+.ai-link{display:inline-block;margin-top:30px;font-size:14px;font-weight:700;color:#1FD6C8;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* 03 프로젝트 */
+.projects .head{margin-bottom:24px}
+.pnav{position:sticky;top:60px;z-index:20;display:flex;gap:0;overflow-x:auto;background:rgba(246,243,237,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:8px;scrollbar-width:none}
+.pnav::-webkit-scrollbar{display:none}
+.pnav a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 16px 11px;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none;border-bottom:3px solid transparent}
+.pnav a:hover{color:var(--ink)}
+.pnav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.proj{background:var(--sheet);border-radius:8px;overflow:hidden;margin-top:28px;scroll-margin-top:120px}
+.p-bar{display:flex;align-items:center;gap:16px;background:var(--brand-ink);color:#fff;padding:18px 32px}
+.p-bar .ico{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.p-bar h3{font-size:clamp(20px,2.3vw,28px);font-weight:900;letter-spacing:-0.03em;line-height:1.2}
+.p-bar .what{font-size:14.5px;font-weight:600;color:#fff;margin-top:2px}
+.p-bar .when{margin-left:auto;font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-body{padding:30px 32px 8px}
+.p-meta-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.quote{margin-top:20px;padding:4px 0 4px 18px;border-left:4px solid var(--brand)}
+.quote p{font-size:clamp(19px,2.1vw,24px);font-weight:800;letter-spacing:-0.03em;line-height:1.45}
+.quote footer{font-size:14px;color:var(--faint);margin-top:6px;font-weight:600}
+.quote a{color:var(--brand-ink);text-decoration:none}
+.quote footer span{margin-right:8px}
+.quote a:hover{text-decoration:underline}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:2px solid var(--ink)}
+.meta div{padding:12px 20px 12px 0;border-bottom:1px solid var(--rule)}
+.meta div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.meta dt{font-size:13px;font-weight:800;color:var(--faint);letter-spacing:.02em}
+.meta dd{font-size:15px;line-height:1.55;margin-top:3px}
+.meta.m4{grid-template-columns:repeat(4,1fr)}
+.sched{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:0 22px}
+.sched li{white-space:nowrap}
+.sched time{display:inline-block;min-width:3.1em;margin-right:4px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+
+.car{margin-top:24px}
+.car-view{position:relative;border-radius:4px;overflow:hidden;background:var(--paper-2);aspect-ratio:16/9}
+.car-track{display:flex;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.slide > img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.slide.shots{display:flex;align-items:center;justify-content:center;gap:2%;padding:4% 5%}
+.slide.shots img{height:100%;width:auto;max-width:23%;object-fit:contain;border-radius:10px;cursor:zoom-in;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.slide.shots.phone img{border-radius:16px}
+.car-pause{position:absolute;top:12px;right:12px;width:32px;height:32px;display:grid;place-items:center;background:rgba(23,24,23,.78);color:#fff;border:0;border-radius:50%;cursor:pointer}
+.car-pause:hover{background:var(--ink)}
+.car-pause .i-play,.car-pause[aria-pressed="true"] .i-pause{display:none}
+.car-pause[aria-pressed="true"] .i-play{display:block}
+.car-ctrl{display:flex;align-items:center;gap:14px;margin-top:12px}
+.car-ctrl .arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--sheet);cursor:pointer;color:var(--ink-2)}
+.car-ctrl .arrow:hover{border-color:var(--ink)}
+.car-dots{display:flex;gap:6px}
+.car-dots button{width:18px;height:4px;border:0;background:var(--rule);cursor:pointer;padding:0}
+.car-dots button[aria-current="true"]{background:var(--brand,var(--ink))}
+.car-cap{flex:1;font-size:14px;color:var(--sub);text-align:right;min-height:1.6em}
+.car-cap b{color:var(--ink);font-weight:800;margin-right:8px;font-variant-numeric:tabular-nums}
+
+/* 슬라이드 안 그림 (HTML) */
+.hs{width:100%;height:100%;padding:5% 7%;display:flex;flex-direction:column;justify-content:center;background:var(--sheet);color:var(--ink);overflow:auto}
+.hs h4{font-size:clamp(15px,1.8vw,21px);font-weight:800;letter-spacing:-0.025em}
+.hs .muted{color:var(--sub)}
+.flow3{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:2%;align-items:stretch;margin-top:4%}
+.flow3 .box{border:1px solid var(--rule);border-radius:4px;padding:6% 8%}
+.flow3 .box.on{border:2px solid var(--brand)}
+.flow3 .box small{display:block;font-size:clamp(10px,1.1vw,13px);font-weight:800;color:var(--faint)}
+.flow3 .box ul{list-style:none;margin-top:8%;display:flex;flex-direction:column;gap:6px;font-size:clamp(11px,1.3vw,15px);line-height:1.4}
+.flow3 .box li.me{font-weight:800}
+.flow3 .box li.me::after{content:"설계";font-size:.74em;font-weight:800;color:var(--brand-ink);margin-left:6px}
+.flow3 .ar{align-self:center;color:var(--faint);font-size:clamp(12px,1.6vw,18px)}
+.bars2{display:flex;flex-direction:column;gap:5%;margin-top:4%}
+.bars2 .it b{font-size:clamp(12px,1.4vw,16px);font-weight:800}
+.bars2 .row{display:grid;grid-template-columns:18% 1fr 12%;gap:2%;align-items:center;margin-top:1.6%;font-size:clamp(11px,1.25vw,14px)}
+.bars2 .t{height:clamp(10px,1.6vw,18px);background:var(--paper-2);overflow:hidden}
+.bars2 .t i{display:block;height:100%;background:#BDB8AE}
+.bars2 .row.on .t i{background:var(--teal)}
+.bars2 .row strong{white-space:nowrap;text-align:right;font-weight:800;font-size:clamp(13px,1.6vw,20px)}
+.kit2{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:4%}
+.kit2 ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:5%;font-size:clamp(11px,1.25vw,14.5px)}
+.kit2 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:var(--teal-text);font-weight:600}
+.prot3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4%;margin-top:3%}
+.prot3 .box{border:1px solid var(--rule);border-radius:4px;padding:5% 6%;display:flex;flex-direction:column}
+.prot3 h5{font-size:clamp(13px,1.6vw,18px);font-weight:800}
+.prot3 .how{font-size:clamp(10px,1.1vw,13px);font-weight:800;color:var(--brand-ink);margin-top:2%}
+.prot3 ol{list-style:none;margin-top:6%;display:flex;flex-direction:column;gap:5px;font-size:clamp(10px,1.15vw,13.5px);line-height:1.45;counter-reset:st}
+.prot3 ol li{display:grid;grid-template-columns:1.3em 1fr;counter-increment:st}
+.prot3 ol li::before{content:counter(st);font-weight:800;color:var(--faint)}
+.prot3 .when{margin-top:auto;padding-top:6%;font-size:clamp(10px,1.05vw,12.5px);color:var(--faint);font-weight:600}
+.wk{display:grid;grid-template-columns:1fr 1fr 3fr 1.2fr;gap:1.6%;margin-top:3%}
+.wk div{border:1px solid var(--rule);border-radius:4px;padding:4% 6%}
+.wk div.on{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff}
+.wk div.on span{color:rgba(255,255,255,.8)}
+.wk b{display:block;font-size:clamp(12px,1.4vw,16px);font-weight:800}
+.wk span{display:block;font-size:clamp(10px,1.1vw,13px);color:var(--sub);margin-top:3%;line-height:1.4}
+.chal{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;margin-top:3%}
+.chal div{border-radius:4px;background:var(--paper);padding:4% 5%}
+.chal small{font-size:clamp(9px,1vw,12px);font-weight:800;color:var(--brand-ink)}
+.chal p{font-size:clamp(10px,1.15vw,13.5px);line-height:1.45;margin-top:3%}
+
+/* 문제·한 일·결과: 리서치 장표의 단계 머리 */
+.pss{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.pss > div{display:flex;flex-direction:column;gap:8px}
+.pss h4{background:var(--ink);color:#fff;border-radius:4px;padding:10px 14px;font-size:14px;font-weight:800}
+.pss h4 i{font-style:normal;color:rgba(255,255,255,.55);margin-right:6px}
+.pss .res h4{background:var(--brand-ink)}
+.pss p{flex:1;font-size:16px;line-height:1.78;color:var(--ink-2);background:var(--paper);border-radius:4px;padding:16px}
+.pss .res p{background:var(--brand-soft);color:var(--ink)}
+.pss p strong{font-weight:700;color:var(--ink)}
+.asis{display:grid;grid-template-columns:1fr minmax(0,340px);gap:12px;margin-top:12px;align-items:stretch}
+.asis .rows{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 0}
+.asis .r{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:14.5px;font-weight:700;align-items:baseline}
+.asis .r b{font-size:13px;font-weight:800;letter-spacing:.04em}
+.asis .r.as b{color:var(--red)}
+.asis .r.to b{color:var(--teal-text)}
+.asis .callout{background:var(--ink);color:#fff;border-radius:4px;padding:18px 20px}
+.asis .callout small{display:block;font-size:13px;font-weight:800;color:#1FD6C8}
+.asis .callout p{font-size:15px;font-weight:700;line-height:1.6;margin-top:8px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.roles div{background:var(--paper);border-radius:4px;padding:14px 16px}
+.roles div.on{background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.roles p{font-size:15px;line-height:1.6;color:var(--ink-2);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tags .tag{font-size:13px;padding:5px 9px}
+.tags .tag b{font-weight:800;color:var(--ink)}
+.p-foot{display:flex;justify-content:space-between;gap:16px;margin:24px 32px 0;padding:14px 0 18px;border-top:1px solid var(--rule);font-size:13px;font-weight:600;color:var(--faint)}
+
+/* 04 경력 */
+.tl{margin-top:36px;border-top:2px solid var(--ink)}
+.tl li{list-style:none;display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.tl time{font-size:14px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.tl time .tag{display:inline-flex;margin-top:8px}
+.tl h3{font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.tl h3 span{font-size:14px;font-weight:700;color:var(--sub);margin-left:8px;letter-spacing:0}
+.tl p{font-size:15px;line-height:1.7;color:var(--ink-2);margin-top:4px}
+.tl li.now time{color:var(--teal-text)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.facts div{background:var(--sheet);border-radius:6px;padding:20px 22px}
+.facts dt{font-size:13px;font-weight:800;color:var(--faint)}
+.facts dd{font-size:15px;line-height:1.7;color:var(--ink-2);margin-top:6px}
+
+/* 05 연락처: 표지와 같은 어두운 면 */
+.contact{background:var(--cover);color:#fff}
+.contact .sec-label{color:#1FD6C8}
+.contact .sec-label b{color:#fff}
+.contact h2{font-size:clamp(30px,4.4vw,54px);color:#fff}
+.contact .lede{color:rgba(255,255,255,.7)}
+.reach{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px}
+.reach .mail{font-size:clamp(28px,4.6vw,58px);font-weight:900;letter-spacing:-0.04em;text-decoration:none;line-height:1.1;border-bottom:4px solid #1FD6C8;padding-bottom:4px}
+.reach .mail:hover{color:#1FD6C8}
+.reach .tel{font-size:clamp(18px,2vw,24px);font-weight:700;color:rgba(255,255,255,.75);text-decoration:none}
+footer.site{background:var(--cover);color:rgba(255,255,255,.6);font-size:13px;padding:20px 0 36px;border-top:1px solid #2E2F2F}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* 확대 보기 */
+dialog.zoom{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;margin:auto}
+dialog.zoom::backdrop{background:rgba(23,24,23,.86)}
+dialog.zoom img{max-width:min(94vw,1400px);max-height:86vh;margin:0 auto}
+dialog.zoom button{display:block;margin:12px auto 0;background:#fff;color:#111;border:0;border-radius:3px;padding:8px 16px;font-weight:700;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car-track{transition:none}}
+
+/* 반응형 */
+@media (max-width:1080px){
+  .cover .apps{grid-template-columns:repeat(3,1fr)}
+  .jmap{grid-template-columns:repeat(3,1fr)}
+  .roles{grid-template-columns:1fr 1fr}
+  .ai-flow{grid-template-columns:1fr 1fr}
+  .ai-nums{grid-template-columns:1fr 1fr}
+  .meta.m4{grid-template-columns:1fr 1fr}
+  .meta.m4 div:nth-child(3){padding-left:0;border-left:0}
+  .ai-nums div:nth-child(3){padding-left:0;border-left:0}
+  .nums{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  section{padding:80px 0}
+  .nav .links,.nav .me span{display:none}
+  .cover .apps{grid-template-columns:1fr 1fr}
+  .intro .text{grid-template-columns:1fr;gap:12px}
+  .jmap,.strengths,.facts{grid-template-columns:1fr}
+  .ai-box{padding:30px 20px}
+  .ai-flow,.ai-nums{grid-template-columns:1fr}
+  .ai-nums div,.ai-nums div+div{padding:18px 0 0;border-left:0}
+  .p-bar{flex-wrap:wrap;padding:16px 20px}
+  .p-bar .when{margin-left:0;width:100%}
+  .p-body{padding:22px 20px 4px}
+  .p-foot{margin:20px 20px 0}
+  .meta,.meta.m4{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+  .meta div,.meta div+div{padding:10px 0;border-left:0}
+  .pss{grid-template-columns:1fr}
+  .asis{grid-template-columns:1fr}
+  .car-view{aspect-ratio:9/14}
+  .slide.shots{flex-wrap:wrap;align-content:center;gap:12px;padding:5%}
+  .slide.shots img{height:auto;width:41%;max-width:41%}
+  .prot3,.wk,.chal{grid-template-columns:1fr;gap:8px}
+  .hs{justify-content:flex-start;padding:7% 6%}
+  .car-ctrl{flex-wrap:wrap}
+  .car-cap{flex-basis:100%;text-align:left;order:3}
+  .tl li{grid-template-columns:1fr;gap:6px}
+}
+
+/* 인쇄 */
+@media print{
+  .nav,.pnav,.car-pause,.car-ctrl .arrow,.car-dots,.skip{display:none!important}
+  .cover{min-height:auto}
+  .cover .wrap{padding-top:60px}
+  section{padding:48px 0}
+  .car-view{aspect-ratio:auto;background:var(--paper)}
+  .car-track{transform:none!important;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .slide{height:auto;aspect-ratio:16/9}
+  .car-cap{display:none}
+  .proj,.car,.pss,.ai-box,.str,.tl li,.jmap,.nums,.asis{break-inside:avoid}
+  .pss p{font-size:15px;line-height:1.72}
+  .meta dd{font-size:14.5px}
+  .roles p{font-size:14px}
+  .tags{margin-top:14px}
+  .p-foot{margin-top:14px;padding:10px 0 12px}
+  #rj .car-track,#cg .car-track{grid-template-columns:1fr 1fr 1fr}
+  .slide:has(.hs){aspect-ratio:auto}
+  .hs{height:auto;justify-content:flex-start;overflow:visible}
+  .bars2 .row strong{white-space:nowrap}
+  .career .sec-label,.career h2{break-after:avoid}
+  .projects{break-before:page;padding-top:24px}
+  .slide.shots img{box-shadow:none;border:1px solid rgba(0,0,0,.08)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="me" href="#top"><b>손혜지</b><span>헬스케어 서비스 기획</span></a>
+    <nav class="links" aria-label="섹션">
+      <a href="#intro">소개</a>
+      <a href="#ai">AI 기획</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#career">경력</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <a class="cta" href="#contact">연락하기</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 표지 -->
+<section class="cover" id="top">
+  <div class="wrap">
+    <p class="kicker">PORTFOLIO 2026</p>
+    <h1>손혜지</h1>
+    <p class="what">헬스케어 서비스 기획</p>
+    <p class="tags"><span>#간호사 경력 5년</span><span>#헬스케어 서비스 기획 3년</span><span>#AI 기획 도구 개발·배포</span></p>
+    <p class="who">휴레이헬스케어 사업기획팀 책임</p>
+    <div class="apps" aria-label="프로젝트 바로가기">
+      <a href="#pk"><span class="ico mono" style="--i:38px;background:#fff;color:#171817" aria-hidden="true">PK</span><span><b>Planning Kit</b><small>AI 화면 설계 도구</small></span></a>
+      <a href="#rj"><img class="ico" src="assets/icons/rejuran.png" alt="" style="--i:38px"><span><b>MY REJURAN</b><small>시술 고객 멤버십 앱</small></span></a>
+      <a href="#od"><img class="ico" src="assets/icons/onda.png" alt="" style="--i:38px"><span><b>ONDA</b><small>회복·돌봄 앱</small></span></a>
+      <a href="#cg"><img class="ico" src="assets/icons/chaenggyeoyo.png" alt="" style="--i:38px"><span><b>챙겨요</b><small>가족 건강관리 앱</small></span></a>
+      <a href="#bl"><img class="ico" src="assets/icons/balance.png" alt="" style="--i:38px"><span><b>밸런스</b><small>AI 건강관리 앱</small></span></a>
+      <a href="#ht"><img class="ico" src="assets/icons/healthtodo.png" alt="" style="--i:38px"><span><b>헬스투두</b><small>기업 임직원 만성질환 관리</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 소개 -->
+<section class="intro" id="intro">
+  <div class="wrap">
+    <p class="sec-label"><b>01</b>/ 소개</p>
+    <h2>임상 경험을 바탕으로<br>헬스케어 서비스의 정책과 사용자 경험을 설계합니다.</h2>
+    <div class="text">
+      <p>경희의료원 협진병동과 코로나19 대응 현장에서 약 5년간 간호사로 근무했습니다. 병동에서 만성질환 합병증으로 입원한 환자들을 가까이서 간호하며, 치료만큼 중요한 것이 퇴원 후 일상에서 이어지는 건강관리라고 생각하게 되었습니다. 이 문제의식으로 헬스케어 서비스 기획을 시작했습니다.</p>
+      <p>2023년 9월 휴레이헬스케어에 합류해 현재 사업기획팀 책임으로 근무하고 있습니다. 건강관리 프로토콜과 서비스 정책 설계, UX/UI 기획, QA, 출시까지 서비스의 전 과정을 맡아 왔습니다. 최근에는 Claude Code로 화면 설계 플러그인을 직접 개발해 기획팀 전체에 도입했습니다.</p>
+    </div>
+    <div class="nums">
+      <div class="num"><b>4<small>건</small></b><span>신규 앱<br>출시</span></div>
+      <div class="num c2"><b>10<small>곳</small></b><span>기업·기관 임직원<br>건강 코칭</span></div>
+      <div class="num c3"><b class="wide">55<small>%</small>→100<small>%</small></b><span>Planning Kit<br>규약 준수율</span></div>
+    </div>
+
+    <div class="journey">
+      <div class="hd">
+        <h3>주요 헬스케어 서비스 경험</h3>
+        <p>가족, 환자, 기업 임직원, 개인 사용자, 시술 고객까지 서로 다른 사용자를 위한 헬스케어 서비스를 기획했습니다.</p>
+      </div>
+      <div class="jmap">
+        <div class="jcol"><div class="jhead"><b>가족 건강관리</b></div><div class="jcard"><span class="app"><img class="ico" src="assets/icons/chaenggyeoyo.png" alt="" style="--i:24px">챙겨요</span><p>걸음 수, 혈압, 수면 등 가족 간 건강정보 공유와 안부 확인</p></div></div>
+        <div class="jcol"><div class="jhead"><b>기업 임직원 건강관리</b></div><div class="jcard"><span class="app"><img class="ico" src="assets/icons/healthtodo.png" alt="" style="--i:24px">헬스투두</span><p>만성질환 관리 프로그램, 1:1 건강 코칭, 사업장 교육</p></div></div>
+        <div class="jcol"><div class="jhead"><b>환자 회복 및 돌봄</b></div><div class="jcard"><span class="app"><img class="ico" src="assets/icons/onda.png" alt="" style="--i:24px">ONDA</span><p>중증질환 환자의 회복 상태 평가, 건강 기록, 돌봄 지원</p></div></div>
+        <div class="jcol"><div class="jhead"><b>AI 개인 건강관리</b></div><div class="jcard"><span class="app"><img class="ico" src="assets/icons/balance.png" alt="" style="--i:24px">밸런스</span><p>개인 건강 데이터에 맞춘 관리 프로그램, 콘텐츠, AI 메시지</p></div></div>
+        <div class="jcol"><div class="jhead"><b>시술 고객 멤버십</b></div><div class="jcard"><span class="app"><img class="ico" src="assets/icons/rejuran.png" alt="" style="--i:24px">MY REJURAN</span><p>정품 인증, 시술 이력·리워드 관리, 피부 상태 기록, 시술 전후 관리 콘텐츠</p></div></div>
+      </div>
+    </div>
+
+    <div class="strengths">
+      <div class="str">
+        <span class="tag k">임상 전문성</span>
+        <h3>임상 지식을 서비스 정책과 화면으로 옮깁니다</h3>
+        <p>임상 평가도구와 건강관리 기준을 검토해, 사용자가 이해하고 응답할 수 있는 평가·설문 화면과 서비스 정책으로 설계합니다.</p>
+        <ul><li><em>ONDA</em>QoR-15K, EQ-5D, WHODAS 2.0 응답 화면 설계</li><li><em>밸런스</em>고혈압, 혈당, 수면 건강, 이상지질혈증 관리 프로토콜 설계</li><li><em>헬스투두</em>만성질환 코칭 프로토콜 설계, 메디코치(운동사·영양사·간호사) 교육</li></ul>
+      </div>
+      <div class="str">
+        <span class="tag k">서비스 기획</span>
+        <h3>신규 서비스를 기획부터 출시까지 이끕니다</h3>
+        <p>사용자 리서치, IA, 화면·정책 설계, 요구사항 정의, 테스트 케이스, 운영 매뉴얼까지 출시에 필요한 전 과정을 수행했습니다.</p>
+        <ul><li>신규 앱 4건 출시, 사내 기획 도구 1건 단독 개발</li><li><em>MY REJURAN</em>착수 5개월 만에 앱·어드민 출시</li><li><em>챙겨요</em>PRD 작성부터 출시, v1.3 업데이트까지 기획 리드</li></ul>
+      </div>
+      <div class="str">
+        <span class="tag k">AI 활용</span>
+        <h3>AI로 기획 프로세스를 표준화합니다</h3>
+        <p>Claude Code와 Git으로 화면 설계 프로세스를 만들고, 팀 공통 규약을 플러그인으로 개발해 누구나 같은 형식으로 산출물을 작성하도록 했습니다.</p>
+        <ul><li><em>Planning Kit</em>화면 설계 산출물 표준화, 작성 시간 단축</li><li><em>ONDA</em>핵심 기능이 동작하는 프로토타입 하루 만에 구현</li><li><em>밸런스</em>건강 데이터를 해석하는 AI 맞춤 메시지 프롬프트 설계</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 AI로 일하는 방식 -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <div class="ai-box">
+      <p class="sec-label"><b>02</b>/ AI 기획 프로세스</p>
+      <h2>Claude Code로 화면 설계 프로세스를 만들고<br>기획팀 전체에 도입했습니다.</h2>
+      <p class="lede">ONDA 프로젝트에서 Claude Code로 화면을 설계하며, 산출물 형식과 정책 변경 이력을 일관되게 관리하기 위한 공통 규약을 정리했습니다. 이 규약을 팀 누구나 쓸 수 있는 플러그인 Planning Kit으로 개발해 사내 마켓플레이스에 배포하고, 실습 교육을 진행했습니다.</p>
+      <ol class="ai-flow" aria-label="화면 설계 프로세스">
+        <li><i>STEP 1</i><b>요구사항 입력</b><span>기능 요구사항과 관련 자료 전달</span></li>
+        <li><i>STEP 2</i><b>정책 확정</b><span>AI와 함께 요구사항을 구체화하고 상세 정책 확정</span></li>
+        <li><i>STEP 3</i><b>산출물 생성</b><span>정책 문서와 HTML 와이어프레임 작성</span></li>
+        <li><i>STEP 4</i><b>변경사항 반영</b><span>수정된 정책을 관련 문서와 화면에 한 번에 반영</span></li>
+        <li><i>STEP 5</i><b>검토·이력 관리</b><span>Git 브랜치와 PR로 산출물 전달, 변경 이력 기록</span></li>
+      </ol>
+      <div class="ai-nums">
+        <div><b class="wide">55<small>%</small> → 100<small>%</small></b><p>화면 문서 규약 준수율 (평가 시나리오 기준, 스킬 사용·미사용 비교)</p></div>
+        <div><b>1<small>일</small></b><p>로그인·설문·돌봄 기능이 동작하는 프로토타입 구현 (ONDA)</p></div>
+        <div><b>기획팀<small>전원 도입</small></b><p>사내 배포 후 기획팀 전원이 실무에 활용</p></div>
+      </div>
+      <a class="ai-link" href="#pk">Planning Kit 자세히 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 프로젝트 -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <p class="sec-label"><b>03</b>/ 프로젝트</p>
+      <h2>주요 프로젝트 6건</h2>
+      <p class="lede">프로젝트별 기획 배경, 담당 업무, 성과를 정리했습니다. 이미지는 7초마다 넘어가며, 클릭하면 크게 볼 수 있습니다.</p>
+    </div>
+    <nav class="pnav" aria-label="프로젝트 바로가기">
+      <a href="#pk" style="--brand:#171817"><span class="ico mono" style="--i:22px" aria-hidden="true">PK</span>Planning Kit</a>
+      <a href="#rj" style="--brand:#00BAB3"><img class="ico" src="assets/icons/rejuran.png" alt="" style="--i:22px">MY REJURAN</a>
+      <a href="#od" style="--brand:#2DB65D"><img class="ico" src="assets/icons/onda.png" alt="" style="--i:22px">ONDA</a>
+      <a href="#cg" style="--brand:#F57800"><img class="ico" src="assets/icons/chaenggyeoyo.png" alt="" style="--i:22px">챙겨요</a>
+      <a href="#bl" style="--brand:#4830F2"><img class="ico" src="assets/icons/balance.png" alt="" style="--i:22px">밸런스</a>
+      <a href="#ht" style="--brand:#694AE4"><img class="ico" src="assets/icons/healthtodo.png" alt="" style="--i:22px">헬스투두</a>
+    </nav>
+
+    <!-- Planning Kit -->
+    <article class="proj" id="pk" style="--brand:#00BAB3;--brand-ink:#171817;--brand-soft:#E3F6F4">
+      <header class="p-bar"><span class="ico mono" style="--i:44px;background:#fff;color:#171817" aria-hidden="true">PK</span><div><h3>Planning Kit</h3><p class="what">Claude Code 화면 설계 플러그인 · 사내 기획 도구</p></div><span class="when">2026.07 – 2026.10</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag t">자체 개발</span><span class="tag">사내 배포</span><span class="tag">기획팀 전원 도입</span></div>
+        <blockquote class="quote"><p>AI 화면 설계 산출물 표준화, 기획 프로세스 자동화</p><footer>사내 마켓플레이스 배포 · v1.4.2</footer></blockquote>
+        <dl class="meta m4">
+          <div><dt>사용 대상</dt><dd>기획팀 전원</dd></div>
+          <div><dt>적용 사례</dt><dd>챙겨요 v1.3 이후 업데이트 기획</dd></div>
+          <div><dt>담당 업무</dt><dd>도구 설계·개발·평가, 설치 가이드 제작, 실습 교육 (단독 수행)</dd></div>
+          <div><dt>개발 범위</dt><dd>스킬 5개, 에이전트 4개 설계·구현</dd></div>
+        </dl>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide" data-cap="시나리오 7개를 총 26회 실행해 스킬 사용·미사용 시 규약 준수율 비교 (자동 채점)">
+              <div class="hs">
+                <h4>산출물 규약 준수율</h4><p class="muted" style="font-size:clamp(11px,1.2vw,14px);margin-top:1%">시나리오 7개, 26회 실행 · 자동 채점</p>
+                <div class="bars2">
+                  <div class="it"><b>화면 문서 전반</b>
+                    <div class="row on"><span>스킬 사용</span><span class="t"><i style="width:100%"></i></span><strong>100%</strong></div>
+                    <div class="row"><span>미사용</span><span class="t"><i style="width:55%"></i></span><strong>55%</strong></div></div>
+                  <div class="it"><b>흐름도</b>
+                    <div class="row on"><span>스킬 사용</span><span class="t"><i style="width:100%"></i></span><strong>100%</strong></div>
+                    <div class="row"><span>미사용</span><span class="t"><i style="width:40%"></i></span><strong>40%</strong></div></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="slide" data-cap="screen-flow 스킬로 만든 화면 흐름도. 기능별 배치 영역과 좌표 계산 규칙을 정해 연결선이 겹치지 않도록 설계"><img src="assets/kit/flow_example.webp" alt="Planning Kit이 만든 화면 흐름도" loading="lazy"></figure>
+            <figure class="slide" data-cap="스킬 5개와 에이전트 4개로 구성. 화면 ID 하나로 폴더, 정책 문서, 와이어프레임, 흐름도를 함께 관리">
+              <div class="hs">
+                <h4>화면 ID 중심의 산출물 관리 구조</h4>
+                <div class="kit2">
+                  <div><p class="muted" style="font-size:clamp(11px,1.2vw,14px);font-weight:700">스킬 5개</p><ul><li><code>screen-doc-structure</code> 폴더 구조와 파일명 규칙</li><li><code>screen-policy-doc</code> 화면 정책 문서 템플릿</li><li><code>html-wireframe</code> 모바일 프레임 와이어프레임</li><li><code>screen-id-labeling</code> 화면 ID 표기</li><li><code>screen-flow</code> 화면 흐름도 생성</li></ul></div>
+                  <div><p class="muted" style="font-size:clamp(11px,1.2vw,14px);font-weight:700">에이전트 4개</p><ul><li><code>kit-bootstrap</code> 질문 3개로 프로젝트 초기 설정</li><li><code>screen-doc-builder</code> 신규 화면 산출물 생성</li><li><code>screen-doc-updater</code> 변경사항 반영, 개정 이력 관리</li><li><code>screen-doc-auditor</code> 산출물 규약 검증</li></ul></div>
+                </div>
+              </div>
+            </figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>AI 도입으로 화면 설계 속도는 빨라졌지만, 기획자마다 프롬프트와 문서 작성 방식이 달라 산출물의 형식과 품질이 고르지 않았습니다. 화면을 식별하는 기준도 통일되어 있지 않아, 정책이 바뀌었을 때 연관 문서 일부가 수정되지 않고 남을 위험이 있었습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>화면 설계에 필요한 공통 규약을 <strong>스킬 5개와 에이전트 4개</strong>로 나눠 Claude Code 플러그인으로 구현했습니다. 화면 ID를 기준으로 정책 문서, HTML 와이어프레임, 흐름도, 폴더 구조가 서로 연결되도록 설계했고, 변경사항 반영과 규약 검증은 전용 에이전트가 맡도록 분리했습니다. 팀 도입을 위해 <strong>20페이지 분량의 설치 가이드</strong>를 만들고 실습 교육을 진행했습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p>기획 작업 시간을 기존보다 <strong>25% 이상</strong> 줄였습니다. 시나리오 7개를 26회 실행한 비교 평가에서, 스킬을 적용하자 화면 문서 규약 준수율은 <strong>55%에서 100%</strong>로, 흐름도 규약 준수율은 <strong>40%에서 100%</strong>로 올라갔습니다. 배포 후 기획팀 전원이 실무에 활용하고 있으며, 챙겨요도 v1.3 배포 이후의 업데이트 기획부터 이 프로세스로 전환했습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag">화면 문서 규약 준수율<b>55% → 100%</b></span><span class="tag">스킬<b>5개</b></span><span class="tag">에이전트<b>4개</b></span><span class="tag">설치 가이드<b>20페이지</b></span></div>
+      </div>
+      <footer class="p-foot"><span>Huray Healthcare 사내 도구 | Planning Kit</span><span>01</span></footer>
+    </article>
+
+    <!-- MY REJURAN -->
+    <article class="proj" id="rj" style="--brand:#00BAB3;--brand-ink:#00807A;--brand-soft:#E3F6F4">
+      <header class="p-bar"><img class="ico" src="assets/icons/rejuran.png" alt="MY REJURAN 앱 아이콘" style="--i:44px"><div><h3>MY REJURAN</h3><p class="what">리쥬란 시술 고객 멤버십 앱 · 파마리서치</p></div><span class="when">2026.07 – 2026.12</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag t">신규 서비스 구축</span><span class="tag">앱·어드민 기획 전담</span><span class="tag">2026.12 출시</span></div>
+        <blockquote class="quote"><p>“정품 확인, 그 순간부터 리쥬란과 함께.”</p><footer><a href="https://apps.apple.com/kr/app/id6817751317" target="_blank" rel="noopener">App Store에서 보기 ↗</a></footer></blockquote>
+        <dl class="meta">
+          <div><dt>클라이언트</dt><dd>파마리서치</dd></div>
+          <div><dt>담당 업무</dt><dd>사용자 리서치, IA, 화면·정책 설계, 요구사항 정의, 테스트 케이스, 운영 매뉴얼</dd></div>
+          <div><dt>협업 구성</dt><dd>PM, 디자이너 2명, 개발팀, 외부 협력사 3곳</dd></div>
+        </dl>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide shots" data-cap="App Store 스크린샷"><img src="assets/store/rejuran_1.jpg" alt="App Store 스크린샷, 정품을 확인하는 순간부터 마이리쥬란과 함께" loading="lazy"><img src="assets/store/rejuran_2.jpg" alt="App Store 스크린샷, 시술받은 리쥬란 정품인지 바로 확인" loading="lazy"><img src="assets/store/rejuran_3.jpg" alt="App Store 스크린샷, 인증할수록 쌓이는 포인트" loading="lazy"><img src="assets/store/rejuran_6.jpg" alt="App Store 스크린샷, 오늘 날씨에 맞춘 피부 케어 팁" loading="lazy"></figure>
+            <figure class="slide" data-cap="서비스 인지부터 리워드 교환까지 5단계 사용자 여정과 페인포인트 21건 (리서치 공유본, 2026.08)"><img src="assets/rj/research_painmap.webp" alt="다섯 단계 페인포인트 맵" loading="lazy"></figure>
+            <figure class="slide" data-cap="블로그 후기 324건 분석 결과. 가장 많이 언급된 불편은 로그인, 직접 입력, NFC 설정 순"><img src="assets/rj/research_keywords.webp" alt="불편 키워드 언급량 그래프" loading="lazy"></figure>
+            <figure class="slide shots phone" data-cap="QR·NFC 스캔, 여러 제품 연속 인증, 병원 QR 입력, 포인트 적립으로 이어지는 정품 인증 플로우"><img src="assets/rj/auth_1_scan.webp" alt="QR·NFC 스캔 화면" loading="lazy"><img src="assets/rj/auth_2_multi.webp" alt="여러 제품 연속 인증 화면" loading="lazy"><img src="assets/rj/auth_3_hospital.webp" alt="병원 QR로 시술 정보 입력 화면" loading="lazy"><img src="assets/rj/auth_4_done.webp" alt="포인트 적립 완료 화면" loading="lazy"></figure>
+            <figure class="slide" data-cap="페인포인트 21건 중 앱에서 개선할 수 있는 13건을 화면·기능에 매핑"><img src="assets/rj/research_solve.webp" alt="앱 적용으로 해소되는 8개 영역 표" loading="lazy"></figure>
+            <figure class="slide" data-cap="어드민 회원 상세 화면. 개인정보 기본 마스킹, 열람 사유 기록 정책 (와이어프레임, 더미 데이터)"><img src="assets/rj/admin_member_detail_auth.webp" alt="어드민 회원 상세 와이어프레임" loading="lazy"></figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>기존 정품 인증은 웹으로 운영되어, 사용자는 인증할 때마다 로그인과 정보 입력을 반복해야 했습니다. 블로그 후기 324건을 분석한 결과 <strong>포인트를 교환했다는 후기는 한 건도 없었습니다.</strong> 적립은 <strong>월 최대 60P</strong>인데 교환은 <strong>100P부터</strong> 가능해, 리워드를 한 번 사용하려면 최소 두 달을 모아야 하는 구조였습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>서비스 인지부터 리워드 교환까지 사용자 여정을 5단계로 나눠 <strong>페인포인트 21건</strong>을 도출하고, 그중 앱에서 해결할 수 있는 <strong>13건</strong>을 화면과 서비스 정책에 반영했습니다. 여러 제품을 이어서 인증하는 기능, 병원 QR 입력, 인증 실패 원인별 안내를 설계했습니다. 리워드 정책은 적립 한도를 <strong>월 100P·연 400P</strong>로 조정하고, 최소 교환 단위를 <strong>30P</strong>로 낮춰 첫 교환까지의 기간을 줄였습니다. 어드민에는 개인정보 기본 마스킹과 열람 사유 기록 정책을 적용했습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p>프로젝트 착수 <strong>5개월 만인 2026년 12월 7일</strong> 앱과 어드민을 출시했습니다. 출시 후 8일간(<span class="nw">12월 7일~14일</span>) 신규 가입 <strong>약&nbsp;5,700명</strong>, 정품 인증 <strong>약&nbsp;3만&nbsp;4천&nbsp;건</strong>, 일 평균 활성 사용자(DAU) <strong>1,500명&nbsp;이상</strong>을 기록했고, 신규 가입자의 <strong>90%&nbsp;이상</strong>이 첫 정품 인증까지 완료했습니다. <strong>앱 108개, 웹 14개 화면</strong>을 기획했고 <strong>4개 언어</strong>를 지원합니다. 앱 26페이지, 어드민 43페이지 분량의 운영 매뉴얼을 제작해 고객사 운영팀에 전달했습니다.</p></div>
+        </div>
+        <div class="asis">
+          <div class="rows">
+            <div class="r as"><b>AS-IS</b><span>태그 → 웹 이동 → 로그인 → 지역·병원·시술일 입력 → 적립</span></div>
+            <div class="r to"><b>TO-BE</b><span>앱 로그인 유지 → NFC 태그 → 정품 인증, 시술 이력·리워드 즉시 반영</span></div>
+          </div>
+          <div class="callout"><small>앱 전환 목적</small><p>일회성 웹 정품 인증을 앱으로 전환해 반복되는 인증 절차를 줄이고, 시술 이력과 리워드를 지속적으로 관리하는 멤버십 서비스로 확장하고자 했습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag">출시 초기 DAU<b>1,500명 이상</b></span><span class="tag">화면<b>122개</b></span><span class="tag">요구사항<b>62건</b></span><span class="tag">테스트 케이스<b>783건</b></span><span class="tag">페인포인트<b>21건</b></span><span class="tag">지원 언어<b>4개</b></span></div>
+      </div>
+      <footer class="p-foot"><span>PharmaResearch × Huray Healthcare | MY REJURAN</span><span>02</span></footer>
+    </article>
+
+    <!-- ONDA -->
+    <article class="proj" id="od" style="--brand:#2DB65D;--brand-ink:#1C7F43;--brand-soft:#E5F5EA">
+      <header class="p-bar"><img class="ico" src="assets/icons/onda.png" alt="ONDA 앱 아이콘" style="--i:44px"><div><h3>ONDA</h3><p class="what">중증질환 환자 회복·돌봄 앱 · 산업통상자원부 R&amp;D</p></div><span class="when">2026.06 – 2026.12</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag t">신규 앱 구축</span><span class="tag">앱 화면 설계</span><span class="tag">AI 워크플로우 TF</span><span class="tag">2026.09 출시</span></div>
+        <blockquote class="quote"><p>“일상 회복을 돕는 건강관리 및 돌봄 지원 앱”</p><footer><a href="https://apps.apple.com/kr/app/id6788658474" target="_blank" rel="noopener">App Store에서 보기 ↗</a></footer></blockquote>
+        <dl class="meta">
+          <div><dt>과제</dt><dd>산업통상자원부 R&amp;D (2024–2027), 연세대·경희대·서울대 등 5개 기관</dd></div>
+          <div><dt>담당 업무</dt><dd>앱 화면 설계, AI 워크플로우 TF (과제 3차년도 참여)</dd></div>
+          <div><dt>협업 구성</dt><dd>PM, 기획, 디자인, 개발 2명</dd></div>
+        </dl>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide shots" data-cap="App Store 스크린샷"><img src="assets/store/onda_6.jpg" alt="App Store 스크린샷, 매일 나의 회복을 한눈에" loading="lazy"><img src="assets/store/onda_4.jpg" alt="App Store 스크린샷, 수술 전후 회복 설문" loading="lazy"><img src="assets/store/onda_3.jpg" alt="App Store 스크린샷, 필요할 때 요청하는 돌봄 매칭" loading="lazy"><img src="assets/store/onda_5.jpg" alt="App Store 스크린샷, 큰 글자 지원" loading="lazy"></figure>
+            <figure class="slide" data-cap="APP-1-1 기관별 메인 홈 와이어프레임. 기관 설정 4종(경희는 신촌과 공유)과 원주의 설문 완료·마감 상태 2종, 프레임 바깥에 화면 ID 표기"><img src="assets/onda/home_gallery.webp" alt="기관별 메인 홈 와이어프레임 6종" loading="lazy"></figure>
+            <figure class="slide" data-cap="APP-0 로그인·약관 동의 와이어프레임. 연구번호와 생년월일로 로그인"><img src="assets/onda/login_gallery.webp" alt="로그인·약관 동의 와이어프레임" loading="lazy"></figure>
+            <figure class="slide" data-cap="돌봄 매칭 신청 흐름 와이어프레임"><img src="assets/onda/care_gallery.webp" alt="돌봄 매칭 신청 흐름 와이어프레임" loading="lazy"></figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>5개 기관이 함께 사용하는 앱이라, 기관마다 다른 연구 대상, 설문 구성, 메인 화면 요구사항을 하나의 앱에 담아야 했습니다. 주 사용자가 고령층인 만큼 로그인과 이용 절차는 최대한 단순해야 했습니다. 또한 기관·상태별 화면까지 <strong>100개가 넘는 규모</strong>를 AI로 설계하다 보니, 화면이 20개를 넘어가면 앞서 정한 설계 내용이 반영되지 않는 문제가 반복되었습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>기관별 메뉴와 설문은 설정값으로 구분하고, 로그인은 <strong>연구번호와 생년월일만 입력</strong>하면 되도록 설계했습니다. QoR-15K, EQ-5D, WHODAS 2.0 등 임상 평가도구의 응답 화면을 기획했습니다. AI가 설계 맥락을 놓치지 않도록 <strong>공통 정보와 메뉴 구조를 별도 문서로 분리</strong>하고, 화면 단위로 정책 문서와 HTML 와이어프레임을 작성하는 프로세스를 구축했습니다. 산출물은 Git 브랜치와 PR로 관리해 정책 변경 이력과 검토 과정을 남겼습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p><strong>화면 37개</strong>(화면 ID 기준)를 설계하고, 정책 문서 29건, <strong>HTML 와이어프레임 139개</strong>(기관·상태별 화면 110개 포함), <strong>앱 테스트 케이스 197건</strong>을 작성했습니다. 참여 초기인 6월 8일에는 로그인·설문·돌봄 핵심 기능이 동작하는 프로토타입을 <strong>하루 만에 구현</strong>했으며, 앱은 2026년 9월 출시되었습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag">메뉴<b>7개</b></span><span class="tag">화면(화면 ID 기준)<b>37개</b></span><span class="tag">정책 문서<b>29건</b></span><span class="tag">HTML 와이어프레임<b>139개</b></span><span class="tag">앱 테스트 케이스<b>197건</b></span></div>
+      </div>
+      <footer class="p-foot"><span>산업통상자원부 R&amp;D · 5개 기관 컨소시엄 × Huray Healthcare | ONDA</span><span>03</span></footer>
+    </article>
+
+    <!-- 챙겨요 -->
+    <article class="proj" id="cg" style="--brand:#F57800;--brand-ink:#B95600;--brand-soft:#FDEEDF">
+      <header class="p-bar"><img class="ico" src="assets/icons/chaenggyeoyo.png" alt="챙겨요 앱 아이콘" style="--i:44px"><div><h3>챙겨요</h3><p class="what">가족 건강관리 앱 · 휴레이헬스케어 신규 서비스</p></div><span class="when">2026.02 – 2026.07</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag t">신규 서비스 구축</span><span class="tag">기획 리드</span><span class="tag">2026.06 출시</span></div>
+        <blockquote class="quote"><p>“매일 연락하지 않아도, 가족의 건강을 자연스럽게 챙길 수 있어요.”</p><footer><a href="https://apps.apple.com/kr/app/id6770376917" target="_blank" rel="noopener">App Store에서 보기 ↗</a></footer></blockquote>
+        <dl class="meta">
+          <div><dt>구분</dt><dd>휴레이헬스케어 신규 서비스</dd></div>
+          <div><dt>담당 업무</dt><dd>PRD, 약관, 서비스·화면 정책, UX/UI 설계, QA, 앱 출시 및 v1.3 업데이트</dd></div>
+          <div><dt>주요 일정</dt><dd><ul class="sched"><li><time>02.05</time>PRD v0.7 작성</li><li><time>05.28</time>iOS 심사 통과</li><li><time>06.10</time>앱 출시</li><li><time>07.20</time>v1.3 배포</li></ul></dd></div>
+        </dl>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide shots" data-cap="App Store 스크린샷"><img src="assets/store/chaenggyeoyo_1.jpg" alt="App Store 스크린샷, 멀리 있어도 가족 건강이 보여요" loading="lazy"><img src="assets/store/chaenggyeoyo_2.jpg" alt="App Store 스크린샷, 다 같이 모여서 펑" loading="lazy"><img src="assets/store/chaenggyeoyo_3.jpg" alt="App Store 스크린샷, 건강 신호에 맞춘 한마디" loading="lazy"><img src="assets/store/chaenggyeoyo_4.jpg" alt="App Store 스크린샷, 터치 한 번으로 건강 기록" loading="lazy"></figure>
+            <figure class="slide" data-cap="부모와 자녀의 건강관리 니즈와 서비스 기획 방향"><img src="assets/cg/direction.webp" alt="챙겨요 서비스 방향성, 부모 세대와 자녀 세대의 페인포인트" loading="lazy"></figure>
+            <figure class="slide" data-cap="건강 데이터 카드 설계. 넛지, 직접 입력·연동, 가족 이벤트 등 발생 유형별 노출 정책"><img src="assets/cg/hometab_board.webp" alt="건강 데이터 카드 인입 경로별 분기 설계 보드" loading="lazy"></figure>
+            <figure class="slide" data-cap="v1.0 메뉴 구조도"><img src="assets/cg/ia.webp" alt="챙겨요 v1.0 메뉴 구조도" loading="lazy"></figure>
+            <figure class="slide" data-cap="같은 발생 조건에서 푸시 알림과 넛지 카드를 함께 생성하는 구조"><img src="assets/cg/push_principle.webp" alt="챙겨요 카드와 푸시 원칙 정리" loading="lazy"></figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>부모는 자녀에게 부담을 주지 않으면서도 관심받기를 원했고, 자녀는 매일 연락하지 않아도 부모의 건강 상태를 알고 싶어 했습니다. 다만 건강정보를 한쪽에서만 공유하거나 수치 위주로 전달하면, 건강관리가 감시나 간섭으로 받아들여질 수 있었습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>건강정보를 <strong>어디까지 공유하고 어떤 말투로 전할지</strong>를 기획의 핵심 기준으로 정하고, 이 기준을 카드 노출 정책과 메시지 설계 전반에 적용했습니다. 걸음, 혈압, 혈당, 수면, 식사 데이터는 발생 유형, 공유 여부, 건강지표별 수치 구간에 따라 나눠 어떤 카드를 누구에게 보여 줄지 정했습니다. 가족에게 부담 없이 안부를 건넬 수 있도록 <strong>넛지 메시지 59종</strong>을 기획하고 푸시 알림과 연결했습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p>기획 리드로서 PRD 작성부터 QA, 스토어 심사, 출시까지 맡았습니다. 2026년 2월 PRD v0.7을 작성하고 <strong>약 4개월 만인 6월 10일</strong> 앱을 출시했으며, 7월 20일 v1.3을 배포했습니다. QA 과정에서 <strong>이슈 140건 이상</strong>을 찾아 Jira로 관리했습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag">MVP 화면<b>36개</b></span><span class="tag">넛지 메시지<b>59종</b></span><span class="tag">테스트 케이스<b>174건</b></span><span class="tag">QA 이슈<b>140건 이상</b></span></div>
+      </div>
+      <footer class="p-foot"><span>Huray Healthcare | 챙겨요</span><span>04</span></footer>
+    </article>
+
+    <!-- 밸런스 -->
+    <article class="proj" id="bl" style="--brand:#4830F2;--brand-ink:#3A26CC;--brand-soft:#ECE9FE">
+      <header class="p-bar"><img class="ico" src="assets/icons/balance.png" alt="밸런스 앱 아이콘" style="--i:44px"><div><h3>밸런스</h3><p class="what">AI 건강관리 앱 · 휴레이헬스케어 자체 서비스</p></div><span class="when">2023.09 – 현재</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag t">신규 서비스 구축</span><span class="tag">UX/UI 기획</span><span class="tag">데이터 활용 정책</span><span class="tag">AI 프롬프트 설계</span><span class="tag">2024.04 출시</span></div>
+        <blockquote class="quote"><p>“지금 바로 실천할 수 있는 최적의 건강관리”</p><footer><a href="https://apps.apple.com/kr/app/id6477067586" target="_blank" rel="noopener">App Store에서 보기 ↗</a></footer></blockquote>
+        <dl class="meta">
+          <div><dt>구분</dt><dd>휴레이헬스케어 자체 서비스</dd></div>
+          <div><dt>담당 업무</dt><dd>UX/UI 기획, 데이터 활용 정책, AI 맞춤 메시지 프롬프트 설계, 서비스 운영</dd></div>
+          <div><dt>B2B</dt><dd>삼성서울병원 PGHD(환자 생성 건강 데이터) 수면 PoC, 삼성전자 임직원 One Health</dd></div>
+        </dl>
+        <div class="roles">
+          <div><span class="tag k">UX/UI</span><p>사용자 여정에 맞춘 화면 구조, 이용 흐름, UI 설계</p></div>
+          <div><span class="tag k">데이터</span><p>건강관리 프로토콜, 콘텐츠 자동 노출 정책, 건강지표별 목표 설정 로직 기획</p></div>
+          <div class="on"><span class="tag k">AI</span><p>건강 데이터를 해석해 맞춤 메시지를 만드는 프롬프트 설계</p></div>
+          <div><span class="tag k">운영</span><p>VoC 분석, QA, 개선사항 도출, 유관 부서 협업</p></div>
+        </div>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide shots" data-cap="App Store 스크린샷"><img src="assets/store/balance_1.jpg" alt="App Store 스크린샷, 개인별 맞춤 관리 프로그램" loading="lazy"><img src="assets/store/balance_2.jpg" alt="App Store 스크린샷, 매일 달라지는 밸런스 투두" loading="lazy"><img src="assets/store/balance_3.jpg" alt="App Store 스크린샷, 라이프로그 밸런스 모니터링" loading="lazy"><img src="assets/store/balance_5.jpg" alt="App Store 스크린샷, 맞춤 데일리 피드백" loading="lazy"></figure>
+            <figure class="slide" data-cap="건강 데이터와 관리 프로토콜에 따라 목표, 콘텐츠, AI 메시지를 제공하는 구조. 건강관리 프로토콜 4종 설계">
+              <div class="hs">
+                <h4>건강 데이터로 맞춤 관리를 제공하는 서비스 구조</h4>
+                <div class="flow3">
+                  <div class="box"><small>수집 데이터</small><ul><li>걸음·활동</li><li>수면</li><li>혈압·혈당</li><li>식사·정서</li></ul></div>
+                  <span class="ar">→</span>
+                  <div class="box on"><small>관리 프로토콜</small><ul><li class="me">고혈압</li><li class="me">혈당</li><li class="me">수면 건강</li><li class="me">이상지질혈증</li></ul></div>
+                  <span class="ar">→</span>
+                  <div class="box"><small>제공 기능</small><ul><li>건강지표별 목표·피드백</li><li>생활습관 콘텐츠 자동 노출</li><li style="font-weight:800">AI 맞춤 메시지<br><span style="font-size:.78em;color:var(--brand-ink)">프롬프트 설계</span></li></ul></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="slide" data-cap="건강관리 프로토콜 4종 중 고혈압·혈당·수면 건강의 주요 정책 (프로토콜 설계 문서 발췌)">
+              <div class="hs">
+                <h4>질환 및 건강지표별 관리 프로토콜</h4>
+                <div class="prot3">
+                  <div class="box"><h5>고혈압</h5><p class="how">기초 설문으로 위험군을 나누고 관리 테마 추천</p><ol><li>진단 경험, 약물 치료, 동반 질환에 관한 기초 설문</li><li>설문 총점에 따라 저위험·중위험·고위험 테마 추천</li><li>테마별 건강관리 실천 과제 배정</li></ol><p class="when">2024.12 앱 반영 (v1.4.0)</p></div>
+                  <div class="box"><h5>혈당</h5><p class="how">식사·혈당 기록으로 식습관 개선</p><ol><li>식습관 사전 설문 11문항</li><li>7일간 식사와 식후 혈당을 비교해, 혈당을 올리는 식습관을 개선 대상으로 정의</li><li>규칙적인 식사, 탄수화물, 식품 균형 테마별 28일 관리</li></ol><p class="when">2024.11 앱 반영 (v1.3.0)</p></div>
+                  <div class="box"><h5>수면 건강</h5><p class="how">생활습관 테마별 수면 관리</p><ol><li>적정 수면시간, 카페인 줄이기, 수면 환경, 디지털 디톡스, 릴렉스 루틴 5개 테마</li><li>일자별 건강관리 실천 과제 제공</li><li>웨어러블 수면 데이터로 주간 리포트 제공</li></ol><p class="when">삼성서울병원 PGHD 수면 PoC</p></div>
+                </div>
+              </div>
+            </figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>건강 데이터를 기록하고 조회하는 것만으로는, 사용자가 자신의 상태에 맞는 관리 방법을 판단하기 어려웠습니다. 쌓인 데이터를 바탕으로 개인별 관리 목표와 실천 과제를 제시하는 서비스 정책이 필요했습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>고혈압, 혈당, 수면 건강, 이상지질혈증 관리 프로토콜을 설계했습니다. 고혈압은 기초 설문 점수로 <strong>위험군을 나누고 관리 테마를 추천하는 로직</strong>을, 혈당은 식사와 식후 혈당 기록으로 식습관을 개선하는 <strong>28일 프로그램</strong>을 기획했습니다. 건강 데이터를 해석해 맞춤 메시지를 생성하는 AI 프롬프트와, 생활습관에 따라 콘텐츠를 자동으로 노출하는 정책도 함께 설계했습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p>2024년 4월 앱을 출시했고, 같은 해 11월 <strong>혈당 관리 프로그램(v1.3.0)</strong>, 12월 <strong>혈압 관리 프로그램(v1.4.0)</strong>을 추가했습니다. 삼성서울병원 PGHD 수면 PoC와 삼성전자 임직원 One Health의 4주 생활습관 관리 프로토콜(영양·활동·정서·수면) 기획에도 참여했습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag">관리 프로토콜<b>4종</b>설계</span><span class="tag"><b>AI</b>맞춤 메시지 프롬프트 설계</span><span class="tag"><b>28일</b>혈당 관리 과정</span><span class="tag">고혈압 위험군<b>3단계</b></span><span class="tag">B2B 프로젝트<b>2건</b></span></div>
+      </div>
+      <footer class="p-foot"><span>Huray Healthcare | 밸런스</span><span>05</span></footer>
+    </article>
+
+    <!-- 헬스투두 -->
+    <article class="proj" id="ht" style="--brand:#694AE4;--brand-ink:#5536CF;--brand-soft:#EEEAFC">
+      <header class="p-bar"><img class="ico" src="assets/icons/healthtodo.png" alt="헬스투두 앱 아이콘" style="--i:44px"><div><h3>헬스투두</h3><p class="what">기업 임직원 만성질환 관리 서비스</p></div><span class="when">2023.09 – 현재</span></header>
+      <div class="p-body">
+        <div class="p-meta-row"><span class="tag">코칭 프로토콜 설계</span><span class="tag">메디코치 교육</span><span class="tag">1:1 건강 코칭</span><span class="tag">사업장 현장 교육</span></div>
+        <blockquote class="quote"><p>“놀랍게도 변화는 작은 습관에서 시작됩니다.”</p><footer><span>계약 기업 임직원 전용 건강관리</span><a href="https://apps.apple.com/kr/app/id1637023147" target="_blank" rel="noopener">App Store에서 보기 ↗</a></footer></blockquote>
+        <dl class="meta">
+          <div><dt>고객사</dt><dd>현대자동차, 현대제철, HMM, 포스코인터내셔널, 포스코플랜텍, 한국전력기술, 건강보험심사평가원, 경기문화재단, 해양환경공단, 롯데케미칼</dd></div>
+          <div><dt>담당 업무</dt><dd>만성질환 코칭 프로토콜 설계, 1:1 건강 코칭, 사업장 교육</dd></div>
+          <div><dt>운영</dt><dd>메디코치(운동사·영양사·간호사) 교육, 코칭 업무 관리</dd></div>
+        </dl>
+        <div class="car" data-car>
+          <div class="car-view">
+            <div class="car-track">
+            <figure class="slide" data-cap="사업장 임직원 대상 만성질환 교육 현장"><img src="assets/_raw/healthtodo_photos_24-80563.png" alt="강의장에서 만성질환 교육을 진행하는 모습과 헬스투두 안내 배너" loading="lazy"></figure>
+            <figure class="slide shots" data-cap="App Store 스크린샷"><img src="assets/store/healthtodo_1.jpg" alt="App Store 스크린샷, 건강 챌린지" loading="lazy"><img src="assets/store/healthtodo_2.jpg" alt="App Store 스크린샷, 기록하면 보이는 건강" loading="lazy"><img src="assets/store/healthtodo_3.jpg" alt="App Store 스크린샷, 1:1 코치" loading="lazy"><img src="assets/store/healthtodo_4.jpg" alt="App Store 스크린샷, 건강정보" loading="lazy"></figure>
+            <figure class="slide" data-cap="12주 집중관리 프로토콜에 맞춰 질환별 챌린지와 동기부여 메시지를 직접 기획">
+              <div class="hs">
+                <h4>12주 만성질환 집중관리 프로그램 운영 구조</h4>
+                <div class="wk">
+                  <div><b>1주</b><span>사전 가입, 기초 설문</span></div>
+                  <div><b>1주</b><span>온보딩</span></div>
+                  <div class="on"><b>12주 집중관리</b><span>메디코치 1:1 코칭, 주차별 챌린지와 동기부여 메시지 (간호·영양·운동 주제 순환)</span></div>
+                  <div><b>종료</b><span>기관에 프로그램 결과 통계 공유</span></div>
+                </div>
+                <p class="muted" style="font-size:clamp(10px,1.1vw,13px);font-weight:700;margin-top:4%">주차별 챌린지 예시 (고혈압·당뇨·이상지질혈증별 구성)</p>
+                <div class="chal">
+                  <div><small>온보딩 · 간호</small><p>건강한 혈압 관리 함께해요. 아침과 저녁, 하루 2번 혈압 재는 습관 만들기</p></div>
+                  <div><small>1주 · 영양</small><p>나의 하루 목표 열량을 확인하고, 목표에 맞춰 식사 계획하기</p></div>
+                  <div><small>2주 · 운동</small><p>움직일수록 건강해져요. 평소보다 1,000보 더 걷기</p></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="slide" data-cap="사업장 현장 교육 사례"><img src="assets/_raw/healthtodo_photo_1.png" alt="강의장에서 교육을 진행하는 모습 네 장" loading="lazy"></figure>
+            </div>
+            <button class="car-pause" type="button" aria-pressed="false" aria-label="자동 넘김 일시 정지"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .5.5.8.9.5l8.1-5.4c.4-.3.4-.8 0-1.1L5.4 2.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="car-ctrl"><button class="arrow prev" type="button" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-dots"></div><button class="arrow next" type="button" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="car-cap" aria-live="polite"></p></div>
+        </div>
+        <div class="pss">
+          <div><h4><i>①</i>기획 배경 및 문제 정의</h4><p>프로그램 운영 중 혈압계·체중계 연동을 어려워하는 임직원은 참여가 저조했습니다. 이용 과정의 불편을 줄이는 동시에, 근무 환경과 건강 상태를 고려한 개별 코칭이 필요했습니다.</p></div>
+          <div><h4><i>②</i>주요 기획 및 수행 업무</h4><p>고혈압·당뇨·이상지질혈증별 <strong>12주 집중관리 프로토콜</strong>을 설계하고, 주차별 챌린지와 동기부여 메시지를 제작했습니다. 1:1 건강 코칭을 직접 수행하며 메디코치의 교육과 업무 관리도 담당했습니다. 참여가 저조한 임직원은 직접 인터뷰해 원인을 파악하고, 개별 코칭과 맞춤 메시지로 <strong>재참여</strong>를 이끌었습니다. 사업장 현장에서는 질환 관리 방법과 건강 측정기기 연동 방법을 교육했습니다.</p></div>
+          <div class="res"><h4><i>③</i>주요 성과</h4><p><strong>기업·기관 10곳</strong>의 임직원 건강관리 코칭을 담당했습니다. 2024년 현대자동차 건강관리 프로그램(12주, 전체 참여자 183명)에서 참여 전후 측정값이 있는 혈압관리 참여자 41명은 평균 수축기 혈압이 <strong>5.9&nbsp;mmHg</strong> 낮아졌습니다. 혈당관리 참여자 20명은 평균 공복혈당이 <strong>13.2&nbsp;mg/dL</strong> 낮아졌고, 위험 등급(공복혈당 126&nbsp;mg/dL 이상)에 해당하는 비율도 <strong>60%에서 25%</strong>로 줄었습니다.<br><br>2026년 현대자동차 건강관리 프로그램에는 모집 인원 150명 중 <strong>148명(98.7%)</strong>이 참여했습니다. 헬스케어 콘텐츠와 카드뉴스를 <strong>500건 이상</strong> 제작했고, 같은 해 롯데케미칼과 현대자동차 사업장에서 현장 교육을 진행했습니다.</p></div>
+        </div>
+        <div class="tags"><span class="tag"><b>12주</b>집중관리</span><span class="tag">기업·기관<b>10곳</b>건강관리 코칭</span><span class="tag">공복혈당 평균<b>13.2&nbsp;mg/dL 감소</b></span><span class="tag">모집 150명 중<b>148명</b>참여</span><span class="tag">콘텐츠<b>500건 이상</b></span><span class="tag">2026년 현장 교육<b>2곳</b></span></div>
+      </div>
+      <footer class="p-foot"><span>Huray Healthcare | 헬스투두</span><span>06</span></footer>
+    </article>
+  </div>
+</section>
+
+<!-- 04 경력 -->
+<section class="career" id="career">
+  <div class="wrap">
+    <p class="sec-label"><b>04</b>/ 경력</p>
+    <h2>간호사 경력 약 5년 · 헬스케어 서비스 기획 3년</h2>
+    <ol class="tl">
+      <li class="now"><time>2023.09 – 현재<br><span class="tag t">3년 4개월</span></time><div><h3>휴레이헬스케어<span>서비스 기획 · 사업기획팀 책임</span></h3><p>헬스케어 서비스 기획·출시, 건강관리 프로토콜 설계, AI 기획 도구 개발 (MY REJURAN, ONDA, Planning Kit, 챙겨요, 밸런스, 헬스투두)</p></div></li>
+      <li><time>2021.11 – 2023.02<br><span class="tag">1년 4개월</span></time><div><h3>코로나19 전담병원<span>파견간호사</span></h3><p>코로나19 전담병원 3곳 순환 근무 (순환기내과·호흡기내과·신장내과·내분비내과 등)</p></div></li>
+      <li><time>2021.06 – 2021.10<br><span class="tag">5개월</span></time><div><h3>성북구 코로나19 예방접종센터<span>간호사</span></h3><p>백신 관리·분주·접종, 이상반응 응급처치</p></div></li>
+      <li><time>2020.12 – 2021.03<br><span class="tag">4개월</span></time><div><h3>해외입국자 임시생활시설 의료팀<span>중앙사고수습본부 파견</span></h3><p>응급처치, 검체 채취, 확진자 관리</p></div></li>
+      <li><time>2017.04 – 2020.04<br><span class="tag">3년 1개월</span></time><div><h3>경희의료원 동관 7층 협진병동<span>간호사</span></h3><p>한·양방 협진병동 입원환자 간호, 병동 CS팀 팀장. CS 페스티벌 개선과제 은상, 환자경험 슬로건 공모전 동상(2019) 수상</p></div></li>
+    </ol>
+    <dl class="facts">
+      <div><dt>자격</dt><dd>간호사 면허(보건복지부, 2017)<br>BLS Provider(AHA)</dd></div>
+      <div><dt>학력</dt><dd>건양대학교 간호학과 졸업<br>2013 – 2017</dd></div>
+      <div><dt>도구</dt><dd>Figma, Jira, Confluence, Google Workspace, draw.io, Claude Code, Git·GitHub</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 05 연락처 -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="sec-label"><b>05</b>/ 연락처</p>
+    <h2>연락처</h2>
+    <p class="lede">헬스케어 서비스 기획과 프로젝트에 관한 문의는 아래 연락처로 부탁드립니다.</p>
+    <div class="reach">
+      <a class="mail" href="mailto:glwl9798@gmail.com">glwl9798@gmail.com</a>
+      <a class="tel" href="tel:+821097984158">010-9798-4158</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>손혜지 · 헬스케어 서비스 기획 포트폴리오 2026</span><span>앱 아이콘 및 스토어 스크린샷의 권리는 각 서비스에 귀속됩니다.</span></div></footer>
+
+<dialog class="zoom" id="zoom" aria-label="이미지 크게 보기"><img alt=""><button type="button">닫기</button></dialog>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 현재 섹션 표시
+  var links=[].slice.call(document.querySelectorAll(".nav .links a"));
+  if("IntersectionObserver" in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+e.target.id));});}});},{rootMargin:"-45% 0px -50% 0px"});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)so.observe(s);});
+    var plinks=[].slice.call(document.querySelectorAll(".pnav a"));
+    var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){plinks.forEach(function(a){var on=a.getAttribute("href")==="#"+e.target.id;a.setAttribute("aria-current",String(on));if(on&&window.innerWidth<760){a.parentNode.scrollLeft=a.offsetLeft-16;}});}});},{rootMargin:"-35% 0px -55% 0px"});
+    [].forEach.call(document.querySelectorAll(".proj"),function(p){po.observe(p);});
+  }
+
+  // 이미지 슬라이드
+  [].forEach.call(document.querySelectorAll("[data-car]"),function(car){
+    var track=car.querySelector(".car-track"),slides=[].slice.call(track.children),n=slides.length,i=0,visible=false,hover=false;
+    var dots=car.querySelector(".car-dots"),cap=car.querySelector(".car-cap"),pause=car.querySelector(".car-pause");
+    var paused=reduce;
+    slides.forEach(function(s,k){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label",(k+1)+"번째 이미지");d.addEventListener("click",function(){go(k);});dots.appendChild(d);});
+    function go(k){
+      i=(k+n)%n;
+      track.style.transform="translateX("+(-100*i)+"%)";
+      [].forEach.call(dots.children,function(d,k2){d.setAttribute("aria-current",String(k2===i));});
+      slides.forEach(function(s,k2){s.setAttribute("aria-hidden",String(k2!==i));});
+      cap.innerHTML="<b>"+(i+1)+" / "+n+"</b>"+(slides[i].getAttribute("data-cap")||"");
+    }
+    function sync(){pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"자동 넘김 재생":"자동 넘김 일시 정지");}
+    car.querySelector(".prev").addEventListener("click",function(){go(i-1);});
+    car.querySelector(".next").addEventListener("click",function(){go(i+1);});
+    pause.addEventListener("click",function(){paused=!paused;sync();});
+    car.addEventListener("mouseenter",function(){hover=true;});
+    car.addEventListener("mouseleave",function(){hover=false;});
+    car.addEventListener("focusin",function(){hover=true;});
+    car.addEventListener("focusout",function(){hover=false;});
+    var view=car.querySelector(".car-view");view.tabIndex=0;
+    view.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1);});
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.4}).observe(car);}else{visible=true;}
+    setInterval(function(){if(!paused&&visible&&!hover)go(i+1);},7000);
+    sync();go(0);
+  });
+
+  // 크게 보기
+  var dlg=document.getElementById("zoom"),dimg=dlg.querySelector("img");
+  document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".slide")){dimg.src=t.currentSrc||t.src;dimg.alt=t.alt;if(dlg.showModal)dlg.showModal();}});
+  dlg.querySelector("button").addEventListener("click",function(){dlg.close();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+</body>
+</html>
