@@ -539,18 +539,25 @@ dialog.zoom .zoom-bar button{display:inline-flex;align-items:center;justify-cont
 dialog.zoom .zoom-bar button[hidden]{display:none}
 .zpos{min-width:64px;text-align:center;color:#fff;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .slide img[role="button"]{cursor:zoom-in}
-.next-proj{display:flex;justify-content:flex-end;margin:0 32px;padding:0 0 18px}
-.next-proj a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--teal-text);text-decoration:none}
-.next-proj a:hover{text-decoration:underline}
 .to-top{position:fixed;right:20px;bottom:20px;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(23,24,23,.14);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .to-top.on{opacity:1;visibility:visible}
 .tl li{border-bottom:0;padding:24px 0}
-@media (max-width:760px){.next-proj{margin:0 20px}.to-top{right:14px;bottom:14px}}
-@media print{.btn-ghost,.toast,.to-top,.next-proj,.zoom-bar{display:none!important}}
+@media (max-width:760px){.to-top{right:14px;bottom:14px}}
+@media print{.btn-ghost,.toast,.to-top,.zoom-bar{display:none!important}}
 
 /* ── 버전 11: 담백한 색. 프로젝트 고유색은 앱 아이콘에만 남기고, 선·밑줄·강조 칸은 먹색과 무채색으로 ── */
 .proj,.pnav a{--brand:var(--ink)!important;--brand-ink:var(--ink)!important;--brand-soft:#EEF2F0!important}
 .quote{border-left-color:var(--ink)}
+
+/* ── 버전 11: 데스크톱에서 HTML 도표 장을 볼 때만 상자 높이를 내용에 맞춘다(위아래 빈칸 제거). 사진·도면 장은 16:9 그대로 ── */
+@media (min-width:761px){
+  .car-view{width:100%;transition:height .25s ease}
+  .slide{grid-template-rows:100%;grid-template-columns:100%} /* 사진이 상자보다 커져 위아래가 잘리지 않게(버전 11 이미지 크기 속성 이후 생긴 문제) */
+  .car-track{align-items:flex-start}
+  .slide:has(.hs){height:auto}
+  .hs{height:auto;overflow:visible}
+}
+@media print{.car-view{height:auto!important}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car-track{transition:none}}
 
@@ -774,7 +781,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>공통 규약을 문서로만 나누면 기획자마다 적용 정도가 다름. 같은 시나리오를 스킬 없이 작성하면 규약 준수율 <strong>55%</strong></p></div><div><small>결정</small><p>규약을 플러그인(스킬·에이전트)으로 만들어 작성 단계에서 바로 적용하고, 화면 ID를 모든 산출물의 연결 기준으로 지정</p></div><div class="r"><small>결과</small><p>규약 준수율 <strong>100%</strong>, 기획팀 전원 실무 활용</p></div></div></div>
         <div class="tags"><span class="tag">화면 문서 규약 준수율<b>55% → 100%</b></span><span class="tag">스킬<b>5개</b></span><span class="tag">에이전트<b>4개</b></span><span class="tag">설치 가이드<b>20페이지</b></span></div>
       </div>
-      <p class="next-proj"><a href="#rj">다음 프로젝트: MY REJURAN →</a></p>
     </article>
 
     <!-- 02 MY REJURAN -->
@@ -816,7 +822,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         </div>
         <div class="tags"><span class="tag">출시 초기 DAU<b>1,500명 이상</b></span><span class="tag">화면<b>122개</b></span><span class="tag">요구사항<b>62건</b></span><span class="tag">테스트 케이스<b>783건</b></span><span class="tag">페인포인트<b>21건</b></span><span class="tag">지원 언어<b>4개</b></span></div>
       </div>
-      <p class="next-proj"><a href="#cg">다음 프로젝트: 챙겨요 →</a></p>
     </article>
 
     <!-- 03 챙겨요 -->
@@ -850,7 +855,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>혈압·혈당 같은 수치를 그대로 공유하면 건강관리가 감시나 간섭으로 느껴질 수 있음</p></div><div><small>결정</small><p>수치 한 번으로 경고하지 않고 변화 흐름 중심으로 알리는 원칙을 PRD에 세우고, 공유 범위와 말투를 카드·메시지 설계 기준으로 적용</p></div><div class="r"><small>결과</small><p>넛지 메시지 <strong>59종</strong>, 발생 유형·공유 여부·수치 구간별 카드 노출 정책 수립</p></div></div></div>
         <div class="tags"><span class="tag">MVP 화면<b>36개</b></span><span class="tag">넛지 메시지<b>59종</b></span><span class="tag">테스트 케이스<b>174건</b></span><span class="tag">QA 이슈<b>140건 이상</b></span></div>
       </div>
-      <p class="next-proj"><a href="#od">다음 프로젝트: ONDA →</a></p>
     </article>
 
     <!-- 04 ONDA -->
@@ -883,7 +887,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         <div class="dec"><p class="blk-h">핵심 의사결정</p><div class="dec-row"><div><small>고민</small><p>5개 기관의 요구가 달라, 기관마다 화면을 따로 만들면 화면 수와 유지보수 부담이 커짐</p></div><div><small>결정</small><p>화면은 하나로 두고 기관 설정값으로 노출 모듈만 바꾸도록 설계(코드 분기 없이). 로그인은 연구번호·생년월일로 단순화</p></div><div class="r"><small>결과</small><p>메인 홈 화면 ID 1개로 기관 설정 4종 운영, 2026년 9월 출시</p></div></div></div>
         <div class="tags"><span class="tag">메뉴<b>7개</b></span><span class="tag">화면(화면 ID 기준)<b>37개</b></span><span class="tag">정책 문서<b>29건</b></span><span class="tag">HTML 와이어프레임<b>139개</b></span><span class="tag">앱 테스트 케이스<b>197건</b></span></div>
       </div>
-      <p class="next-proj"><a href="#bl">다음 프로젝트: 밸런스 →</a></p>
     </article>
 
     <!-- 05 밸런스 -->
@@ -940,7 +943,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         </div>
         <div class="tags"><span class="tag">관리 프로토콜<b>4종</b>설계</span><span class="tag"><b>AI</b>맞춤 메시지 프롬프트 설계</span><span class="tag"><b>28일</b>혈당 관리 과정</span><span class="tag">고혈압 위험군<b>3단계</b></span><span class="tag">B2B 프로젝트<b>2건</b></span></div>
       </div>
-      <p class="next-proj"><a href="#ht">다음 프로젝트: 헬스투두 →</a></p>
     </article>
 
     <!-- 06 헬스투두 -->
@@ -988,7 +990,6 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
         </div>
         <div class="tags"><span class="tag"><b>12주</b>집중관리</span><span class="tag">기업·기관<b>10곳</b>건강관리 코칭</span><span class="tag">공복혈당 평균<b>13.2&nbsp;mg/dL 감소</b></span><span class="tag">모집 150명 중<b>148명</b>참여</span><span class="tag">콘텐츠<b>500건 이상</b></span><span class="tag">2026년 현장 교육<b>2곳</b></span></div>
       </div>
-      <p class="next-proj"><a href="#career">경력 보기 →</a></p>
     </article>
   </div>
 </section>
@@ -1028,7 +1029,7 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>손혜지 · 헬스케어 서비스 기획 포트폴리오 2026 · 최종 업데이트 2026.12</span><span>앱 아이콘 및 스토어 스크린샷의 권리는 각 서비스에 귀속됩니다.</span></div></footer>
+<footer class="site"><div class="wrap"><span>손혜지 · 헬스케어 서비스 기획 포트폴리오 2026</span><span>앱 아이콘 및 스토어 스크린샷의 권리는 각 서비스에 귀속됩니다.</span></div></footer>
 
 <dialog class="zoom" id="zoom" aria-label="이미지 크게 보기"><figure class="zoom-fig"><img alt=""><figcaption class="zoom-cap"></figcaption></figure><div class="zoom-bar"><button type="button" class="zprev" aria-label="이전 이미지"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="zpos" aria-live="polite"></span><button type="button" class="znext" aria-label="다음 이미지"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="zclose">닫기</button></div></dialog>
 <p class="toast" role="status" aria-live="polite"></p>
@@ -1055,7 +1056,7 @@ dialog.zoom .zoom-bar button[hidden]{display:none}
     var dots=car.querySelector(".car-dots"),cap=car.querySelector(".car-cap"),view=car.querySelector(".car-view");
     [].forEach.call(track.querySelectorAll(".slide img"),function(im){im.setAttribute("role","button");im.setAttribute("aria-label","크게 보기: "+(im.alt||"이미지"));});
     slides.forEach(function(s,k){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label",(k+1)+"번째 이미지");d.addEventListener("click",function(){go(k);});dots.appendChild(d);});
-    function fit(){view.style.height=mq.matches&&slides[i].offsetHeight?slides[i].offsetHeight+"px":"";}
+    function fit(){var s=slides[i],own=mq.matches||s.querySelector(".hs");view.style.height=own&&s.offsetHeight?(s.offsetHeight+view.offsetHeight-view.clientHeight)+"px":"";}
     function go(k){
       i=(k+n)%n;
       track.style.transform="translateX("+(-100*i)+"%)";
